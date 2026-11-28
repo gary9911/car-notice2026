@@ -3,436 +3,553 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Vehicle OS | 明亮保養中心 v.2</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>保養履歷 | Elantra Sport (AD)</title>
 
-    <meta name="theme-color" content="#F3F4F6">
+    <meta name="theme-color" content="#EEF1F5">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="mycss.css">
-
-    <style>
-        
-    </style>
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link visually-hidden">跳至主要內容</a>
 
-    <nav class="top-nav" id="main-nav">
-        <div class="nav-item active" onclick="navTo('overview', this)"><i
-                class="fa-solid fa-list-check"></i><span>履歷</span></div>
-        <div class="nav-item" onclick="navTo('expenses', this)"><i class="fa-solid fa-chart-column"></i><span>花費</span>
+    <header class="site-header" id="site-header">
+        <div class="header-inner">
+            <div class="brand-lockup">
+                <div class="brand-badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 14l4-4" />
+                        <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+                        <circle cx="12" cy="14" r="1.5" fill="currentColor" stroke="none" />
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">Elantra Sport (AD)</span>
+                    <span class="brand-sub">車主保養履歷與養車工單</span>
+                </div>
+            </div>
+
+            <nav class="top-nav" id="main-nav" aria-label="主要功能">
+                <button type="button" class="nav-item active" aria-current="page" onclick="navTo('overview', this)">
+                    <i class="fa-solid fa-list-check" aria-hidden="true"></i><span>履歷</span>
+                </button>
+                <button type="button" class="nav-item" onclick="navTo('expenses', this)">
+                    <i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>花費</span>
+                </button>
+                <button type="button" class="nav-item" onclick="navTo('query', this)">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>查詢</span>
+                </button>
+                <button type="button" class="nav-item" onclick="navTo('insurance', this)">
+                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>保險</span>
+                </button>
+            </nav>
         </div>
-        <div class="nav-item" onclick="navTo('query', this)"><i class="fa-solid fa-magnifying-glass"></i><span>查詢</span>
-        </div>
-        <div class="nav-item" onclick="navTo('insurance', this)"><i
-                class="fa-solid fa-shield-halved"></i><span>保險</span></div>
-    </nav>
+    </header>
 
     <div class="app-container">
-        <header class="hero-section" id="main-hero">
-            <div class="hero-title" id="hero-title">愛車當前總里程</div>
-            <div class="hero-amount"><span class="num" id="hero-main-val">--</span><span class="unit">km</span></div>
-            <div class="hero-sub-info" id="hero-sub-info">
-                <div><span>預計下次保養</span><strong class="num" id="next-service" style="color: var(--accent-blue);">--
-                        km</strong></div>
-                <div><span id="last-record-label">保養總次數</span><strong class="num" id="total-count">-- 次</strong></div>
-            </div>
-        </header>
+        <div class="workspace-grid" id="workspace-shell">
+            <aside class="cluster-rail" id="cluster-rail" aria-label="車輛儀表摘要">
+                <section class="hero-section" id="main-hero" aria-label="核心數據儀表">
+                    <div class="cluster-topbar">
+                        <span class="cluster-model">HYUNDAI AD 1.6T</span>
+                        <span class="cluster-status"><span class="status-dot" aria-hidden="true"></span><span
+                                id="cluster-status-text">紀錄同步中</span></span>
+                    </div>
 
-        <main id="main-content">
-            <div id="overview-content">
-                <button class="btn-manual" onclick="showManual()">
-                    <i class="fa-solid fa-book-open"></i> HYUNDAI保養里程
-                </button>
-                <div id="records-container"></div>
-            </div>
+                    <div class="hero-title" id="hero-title">愛車當前總里程</div>
+                    <div class="hero-amount">
+                        <span class="num-display" id="hero-main-val">--</span>
+                        <span class="unit">km</span>
+                    </div>
 
-            <div id="expenses-content" class="hide">
-                <div class="card">
-                    <div class="card-title">費用分佈比例</div>
-                    <div style="font-size: 12px; color: var(--text-secondary);">依保養、耗材維修、改裝分類</div>
-                    <div class="chart-container"><canvas id="pieChart"></canvas></div>
-                </div>
-                <div class="card">
-                    <div class="card-title">歷次進廠花費 (時間軸)</div>
-                    <div style="font-size: 12px; color: var(--text-secondary);">單次進廠總金額走勢</div>
-                    <div class="chart-container" style="height: 250px;"><canvas id="barChart"></canvas></div>
-                </div>
-            </div>
-
-            <div id="query-content" class="hide">
-                <div class="card">
-                    <h2 class="card-title" style="margin-bottom: 20px;"><i class="fa-solid fa-robot"
-                            style="color: var(--accent-blue);"></i> 智慧保養顧問</h2>
-
-                    <div style="margin-bottom: 20px;">
-                        <span
-                            style="font-size: 13px; color: var(--text-secondary); display: block; margin-bottom: 8px; font-weight: 600;">請輸入進廠時的里程數：</span>
-                        <div style="display: flex; gap: 8px;">
-                            <input type="number" id="query-odo-input" class="query-input num" placeholder="例如：146000">
-                            <button class="btn-primary" onclick="runQuery()">送出比對</button>
+                    <div class="odo-gauge" id="odo-gauge">
+                        <div class="odo-gauge-head">
+                            <span>萬公里區間進度</span>
+                            <strong class="num" id="odo-bracket-label">--</strong>
+                        </div>
+                        <div class="odo-track" role="progressbar" id="odo-progressbar" aria-label="目前萬公里保養區間進度"
+                            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                            <div class="odo-fill" id="odo-fill"></div>
+                        </div>
+                        <div class="odo-ticks num" aria-hidden="true">
+                            <span id="odo-tick-start">--</span>
+                            <span id="odo-tick-mid">--</span>
+                            <span id="odo-tick-end">--</span>
                         </div>
                     </div>
 
-                    <div id="query-result" class="hide"
-                        style="background: #F9FAFB; padding: 20px; border-radius: 12px; border: 1px solid var(--border-light); font-size: 14px; line-height: 1.6;">
+                    <div class="hero-sub-info" id="hero-sub-info">
+                        <div class="hero-metric">
+                            <span>預計下次保養</span>
+                            <strong class="num metric-accent" id="next-service">-- km</strong>
+                        </div>
+                        <div class="hero-metric">
+                            <span id="last-record-label">保養總次數</span>
+                            <strong class="num" id="total-count">-- 次</strong>
+                        </div>
                     </div>
+                </section>
+
+                <section class="dossier-summary" id="dossier-summary" aria-label="車輛檔案概覽">
+                    <div class="dossier-summary-title">車輛檔案概覽</div>
+                    <dl class="dossier-kv-list">
+                        <div class="dossier-kv">
+                            <dt>紀錄區間</dt>
+                            <dd class="num" id="summary-span">--</dd>
+                        </div>
+                        <div class="dossier-kv">
+                            <dt>累計養車花費</dt>
+                            <dd class="num" id="summary-spend">--</dd>
+                        </div>
+                        <div class="dossier-kv">
+                            <dt>車險到期日</dt>
+                            <dd class="num" id="summary-ins-end">--</dd>
+                        </div>
+                    </dl>
+                </section>
+            </aside>
+
+            <main id="main-content" tabindex="-1">
+                <div id="overview-content">
+                    <div class="section-header">
+                        <div>
+                            <h1 class="section-heading">保養與維修履歷</h1>
+                            <p class="section-desc" id="overview-count-desc">依進廠日期由新到舊排列</p>
+                        </div>
+                        <button type="button" class="btn-manual" onclick="showManual()">
+                            <i class="fa-solid fa-book-open" aria-hidden="true"></i> 原廠保養里程表
+                        </button>
+                    </div>
+                    <div id="records-container" class="record-list"></div>
                 </div>
-            </div>
 
-            <div id="insurance-content" class="hide">
-                <div id="insurance-container"></div>
-            </div>
-        </main>
+                <div id="expenses-content" class="hide">
+                    <div class="section-header">
+                        <div>
+                            <h1 class="section-heading">養車花費分析</h1>
+                            <p class="section-desc">依定期保養、維修耗材與升級項目統計</p>
+                        </div>
+                    </div>
 
-        <div id="manual-content" class="hide" style="padding-top: 20px;">
-            <button class="btn-history" onclick="hideManual()" style="margin-bottom: 24px;">
-                <i class="fa-solid fa-arrow-left"></i> 返回履歷首頁
+                    <section class="card">
+                        <h2 class="card-title">費用分佈比例</h2>
+                        <p class="card-subtitle">依保養、耗材維修、改裝分類</p>
+                        <div class="chart-container"><canvas id="pieChart" aria-label="費用分佈比例圓餅圖"></canvas></div>
+                    </section>
+
+                    <section class="card">
+                        <h2 class="card-title">歷次進廠花費 (時間軸)</h2>
+                        <p class="card-subtitle">單次進廠總金額走勢</p>
+                        <div class="chart-container chart-container--bar"><canvas id="barChart"
+                                aria-label="歷次進廠花費長條圖"></canvas></div>
+                    </section>
+                </div>
+
+                <div id="query-content" class="hide">
+                    <div class="section-header">
+                        <div>
+                            <h1 class="section-heading">智慧保養顧問</h1>
+                            <p class="section-desc">對照原廠保養里程表與歷史工單，避免重複更換耗材</p>
+                        </div>
+                    </div>
+
+                    <section class="card">
+                        <h2 class="card-title">
+                            <i class="fa-solid fa-robot" style="color: var(--accent-cobalt);" aria-hidden="true"></i>
+                            里程項目比對
+                        </h2>
+
+                        <div class="query-form-group">
+                            <label for="query-odo-input" class="query-label">請輸入進廠時的里程數</label>
+                            <div class="query-input-row">
+                                <div class="query-input-wrap">
+                                    <input type="number" id="query-odo-input" class="query-input num"
+                                        placeholder="例如：160000" inputmode="numeric" min="0"
+                                        onkeydown="if (event.key === 'Enter') runQuery()">
+                                    <span class="query-input-unit" aria-hidden="true">km</span>
+                                </div>
+                                <button type="button" class="btn-primary" onclick="runQuery()">送出比對</button>
+                            </div>
+                        </div>
+
+                        <div id="query-result" class="query-result hide" aria-live="polite"></div>
+                    </section>
+                </div>
+
+                <div id="insurance-content" class="hide">
+                    <div class="section-header">
+                        <div>
+                            <h1 class="section-heading">車險保單紀錄</h1>
+                            <p class="section-desc">檢視現行保障內容與歷年投保明細</p>
+                        </div>
+                    </div>
+                    <div id="insurance-container"></div>
+                </div>
+            </main>
+        </div>
+
+        <section id="manual-content" class="manual-view hide" aria-label="原廠保養里程建議表">
+            <button type="button" class="btn-history btn-back" onclick="hideManual()">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> 返回履歷首頁
             </button>
 
-            <div class="card" style="padding: 16px;">
-                <div class="card-title" style="font-size: 18px; color: var(--accent-blue);">
-                    <i class="fa-solid fa-book"></i> Elantra Sport (AD)
-                </div>
-                <div class="card-subtitle"
-                    style="margin-bottom: 16px; border-bottom: 1px solid var(--border-light); padding-bottom: 12px;">
-                    原廠保養里程建議表<br>
-                    代號：<span class="mark-i">I</span> = 檢查 (Inspect), <span class="mark-r">R</span> = 更換 (Replace)
-                </div>
-
-                <div style="overflow-x: auto; padding-bottom: 20px;">
-                    <div style="font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">1 ~ 12 萬公里保養表</div>
-                    <table class="manual-table num">
-                        <thead>
-                            <tr>
-                                <th>項目 \ 萬公里</th>
-                                <th>1</th>
-                                <th>2</th>
-                                <th>3</th>
-                                <th>4</th>
-                                <th>5</th>
-                                <th>6</th>
-                                <th>7</th>
-                                <th>8</th>
-                                <th>9</th>
-                                <th>10</th>
-                                <th>11</th>
-                                <th>12</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="item-name">引擎機油/濾清器</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                            </tr>
-                            <tr>
-                                <td class="item-name">引擎傳動皮帶</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                            </tr>
-                            <tr>
-                                <td class="item-name">空氣濾清器</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                            </tr>
-                            <tr>
-                                <td class="item-name">燃油濾清器</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                            </tr>
-                            <tr>
-                                <td class="item-name">火星塞</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                            </tr>
-                            <tr>
-                                <td class="item-name">冷卻液 (水箱精)</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                            </tr>
-                            <tr>
-                                <td class="item-name">剎車液</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                            </tr>
-                            <tr>
-                                <td class="item-name">變速箱油</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                            </tr>
-                            <tr>
-                                <td class="item-name">冷暖氣濾清器</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                            </tr>
-                        </tbody>
-                    </table>
+            <div class="card">
+                <h1 class="card-title" style="font-size: 20px;">
+                    <i class="fa-solid fa-book" style="color: var(--accent-cobalt);" aria-hidden="true"></i>
+                    Elantra Sport (AD) 原廠保養里程建議表
+                </h1>
+                <div class="manual-legend">
+                    <span class="legend-item">
+                        <span class="legend-pill legend-pill--i" aria-hidden="true">I</span>
+                        檢查 (Inspect)
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-pill legend-pill--r" aria-hidden="true">R</span>
+                        更換 (Replace)
+                    </span>
                 </div>
 
-                <div style="overflow-x: auto; padding-bottom: 10px;">
-                    <div style="font-weight: 700; color: var(--text-primary); margin-bottom: 8px; margin-top: 10px;">13
-                        ~ 24 萬公里保養表</div>
-                    <table class="manual-table num">
-                        <thead>
-                            <tr>
-                                <th>項目 \ 萬公里</th>
-                                <th>13</th>
-                                <th>14</th>
-                                <th>15</th>
-                                <th>16</th>
-                                <th>17</th>
-                                <th>18</th>
-                                <th>19</th>
-                                <th>20</th>
-                                <th>21</th>
-                                <th>22</th>
-                                <th>23</th>
-                                <th>24</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="item-name">引擎機油/濾清器</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                                <td class="mark-r">R</td>
-                            </tr>
-                            <tr>
-                                <td class="item-name">引擎傳動皮帶</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                            </tr>
-                            <tr>
-                                <td class="item-name">空氣濾清器</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                            </tr>
-                            <tr>
-                                <td class="item-name">燃油濾清器</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                            </tr>
-                            <tr>
-                                <td class="item-name">火星塞</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                            </tr>
-                            <tr>
-                                <td class="item-name">冷卻液 (水箱精)</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                            </tr>
-                            <tr>
-                                <td class="item-name">剎車液</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                            </tr>
-                            <tr>
-                                <td class="item-name">變速箱油</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                                <td>I</td>
-                            </tr>
-                            <tr>
-                                <td class="item-name">冷暖氣濾清器</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                                <td>I</td>
-                                <td class="mark-r">R</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="manual-table-section">
+                    <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="manual-table-1-caption">
+                        <table class="manual-table num">
+                            <caption id="manual-table-1-caption">1 ~ 12 萬公里保養表</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">項目 \ 萬公里</th>
+                                    <th scope="col">1</th>
+                                    <th scope="col">2</th>
+                                    <th scope="col">3</th>
+                                    <th scope="col">4</th>
+                                    <th scope="col">5</th>
+                                    <th scope="col">6</th>
+                                    <th scope="col">7</th>
+                                    <th scope="col">8</th>
+                                    <th scope="col">9</th>
+                                    <th scope="col">10</th>
+                                    <th scope="col">11</th>
+                                    <th scope="col">12</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row" class="item-name">引擎機油/濾清器</th>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="item-name">引擎傳動皮帶</th>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="item-name">空氣濾清器</th>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="item-name">燃油濾清器</th>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="item-name">火星塞</th>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="item-name">冷卻液 (水箱精)</th>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="item-name">剎車液</th>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="item-name">變速箱油</th>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="item-name">冷暖氣濾清器</th>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-                <div style="font-size: 11px; color: var(--text-muted); margin-top: 12px; line-height: 1.5;">
-                    * 註1：以上為原廠常規建議，實際車況請依技師判定為主。<br>
-                    * 註2：1千公里新車保養含機油更換免工資。
+
+                <div class="manual-table-section">
+                    <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="manual-table-2-caption">
+                        <table class="manual-table num">
+                            <caption id="manual-table-2-caption">13 ~ 24 萬公里保養表</caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">項目 \ 萬公里</th>
+                                    <th scope="col">13</th>
+                                    <th scope="col">14</th>
+                                    <th scope="col">15</th>
+                                    <th scope="col">16</th>
+                                    <th scope="col">17</th>
+                                    <th scope="col">18</th>
+                                    <th scope="col">19</th>
+                                    <th scope="col">20</th>
+                                    <th scope="col">21</th>
+                                    <th scope="col">22</th>
+                                    <th scope="col">23</th>
+                                    <th scope="col">24</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row" class="item-name">引擎機油/濾清器</th>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                    <td class="mark-r">R</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="item-name">引擎傳動皮帶</th>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="item-name">空氣濾清器</th>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="item-name">燃油濾清器</th>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="item-name">火星塞</th>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="item-name">冷卻液 (水箱精)</th>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="item-name">剎車液</th>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="item-name">變速箱油</th>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                    <td>I</td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="item-name">冷暖氣濾清器</th>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                    <td>I</td>
+                                    <td class="mark-r">R</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="manual-footnotes">
+                    <p>* 註1：以上為原廠常規建議，實際車況請依技師判定為主。</p>
+                    <p>* 註2：1千公里新車保養含機油更換免工資。</p>
                 </div>
             </div>
-        </div>
+        </section>
     </div>
 
     <script>
@@ -440,6 +557,15 @@
         let insuranceData = [];
         let customOdo = null;
         let customDate = null;
+
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
         async function loadData() {
             try {
@@ -456,7 +582,44 @@
                     insuranceData = await insuranceRes.json();
                     renderInsurance();
                 }
-            } catch (error) { console.error('載入資料發生錯誤:', error); }
+                updateDossierSummary();
+            } catch (error) {
+                console.error('載入資料發生錯誤:', error);
+            }
+        }
+
+        function updateDossierSummary() {
+            const statusText = document.getElementById('cluster-status-text');
+            if (recordsData.length > 0) {
+                const dates = recordsData.map(r => r.date).sort();
+                const firstYear = dates[0].substring(0, 4);
+                const lastYear = dates[dates.length - 1].substring(0, 4);
+                const totalSum = recordsData.reduce((sum, r) => sum + r.totalCost, 0);
+
+                document.getElementById('summary-span').innerText = `${firstYear} – ${lastYear}`;
+                document.getElementById('summary-spend').innerText = `NT$ ${totalSum.toLocaleString()}`;
+                document.getElementById('overview-count-desc').innerText = `共 ${recordsData.length} 筆工單紀錄，依進廠日期由新到舊排列`;
+                statusText.innerText = `最新紀錄 ${dates[dates.length - 1]}`;
+            }
+
+            if (insuranceData.length > 0) {
+                const currentIns = [...insuranceData].sort((a, b) => new Date(b.endDate) - new Date(a.endDate))[0];
+                document.getElementById('summary-ins-end').innerText = currentIns.endDate;
+            }
+        }
+
+        function updateOdoGauge(odoValue) {
+            const bracketStart = Math.floor(odoValue / 10000) * 10000;
+            const bracketEnd = bracketStart + 10000;
+            const bracketMid = bracketStart + 5000;
+            const progressPct = Math.min(100, Math.max(0, Math.round(((odoValue - bracketStart) / 10000) * 100)));
+
+            document.getElementById('odo-bracket-label').innerText = `${(bracketStart / 10000)}萬 – ${(bracketEnd / 10000)}萬 km`;
+            document.getElementById('odo-fill').style.inlineSize = `${progressPct}%`;
+            document.getElementById('odo-progressbar').setAttribute('aria-valuenow', String(progressPct));
+            document.getElementById('odo-tick-start').innerText = `${bracketStart.toLocaleString()}`;
+            document.getElementById('odo-tick-mid').innerText = `${bracketMid.toLocaleString()}`;
+            document.getElementById('odo-tick-end').innerText = `${bracketEnd.toLocaleString()} km`;
         }
 
         function renderOverview() {
@@ -465,9 +628,9 @@
 
             let htmlContent = '';
             const typeConfig = {
-                maintain: { text: '定保', class: 'tag-maintain', icon: 'fa-wrench', color: 'var(--accent-green)' },
-                repair: { text: '維修/耗材', class: 'tag-repair', icon: 'fa-triangle-exclamation', color: 'var(--accent-orange)' },
-                upgrade: { text: '升級', class: 'tag-upgrade', icon: 'fa-arrow-up-right-dots', color: 'var(--accent-purple)' }
+                maintain: { text: '定保', class: 'tag-maintain', cardClass: 'record-ticket--maintain', icon: 'fa-wrench' },
+                repair: { text: '維修／耗材', class: 'tag-repair', cardClass: 'record-ticket--repair', icon: 'fa-triangle-exclamation' },
+                upgrade: { text: '升級', class: 'tag-upgrade', cardClass: 'record-ticket--upgrade', icon: 'fa-arrow-up-right-dots' }
             };
 
             const sortedRecords = [...recordsData].sort((a, b) => new Date(b.date) - new Date(a.date));
@@ -478,42 +641,45 @@
                 let itemsHtml = '';
                 record.items.forEach(item => {
                     itemsHtml += `
-                    <div style="display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px;">
-                        <div>
-                            <span class="item-main">${item.name}</span>
-                            <span class="item-sub">${item.desc}</span>
-                        </div>
+                    <div class="record-item-row">
+                        <span class="item-main">${escapeHtml(item.name)}</span>
+                        <span class="item-sub">${escapeHtml(item.desc)}</span>
                     </div>`;
                 });
 
                 let remarkHtml = '';
                 if (record.remark) {
                     remarkHtml = `
-                    <div style="margin-top: 10px; padding: 10px 12px; background: #F9FAFB; border-radius: 8px; font-size: 12px; color: var(--text-secondary); display: flex; align-items: flex-start; gap: 8px;">
-                        <i class="fa-solid fa-circle-info" style="color: var(--text-muted); margin-top: 2px;"></i>
-                        <span style="line-height: 1.5;">${record.remark}</span>
-                    </div>
-                `;
+                    <div class="record-remark">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        <span>${escapeHtml(record.remark)}</span>
+                    </div>`;
                 }
 
                 htmlContent += `
-                <div class="card">
-                    <div class="card-header">
-                        <div>
-                            <h2 class="card-title"><i class="fa-solid ${config.icon}" style="color: ${config.color}"></i> ${record.title}</h2>
-                            <span class="card-subtitle num">${record.date} · ${record.odo.toLocaleString()} km</span>
+                <article class="record-ticket ${config.cardClass}">
+                    <div class="record-meta-bar">
+                        <div class="record-meta-group">
+                            <time class="record-date num" datetime="${escapeHtml(record.date)}">${escapeHtml(record.date)}</time>
+                            <span class="record-odo num">${Number(record.odo).toLocaleString()} km</span>
                         </div>
-                        <span class="tag ${config.class}">${config.text}</span>
+                        <span class="tag ${config.class}">
+                            <i class="fa-solid ${config.icon}" aria-hidden="true"></i>${config.text}
+                        </span>
                     </div>
-                    ${itemsHtml}
+                    <div class="record-headline">
+                        <h2 class="record-title">${escapeHtml(record.title)}</h2>
+                        <div class="record-cost num-display">
+                            <span class="record-cost-currency">NT$</span>${Number(record.totalCost).toLocaleString()}
+                        </div>
+                    </div>
+                    <div class="record-items">
+                        ${itemsHtml}
+                    </div>
                     ${remarkHtml}
-                    <div style="border-top: 1px dashed var(--border-light); margin-top: 12px; padding-top: 12px; display: flex; justify-content: space-between;">
-                        <span class="item-main" style="color: var(--text-secondary);">結帳總計</span>
-                        <span class="item-value num">NT$ ${record.totalCost.toLocaleString()}</span>
-                    </div>
-                </div>
-            `;
+                </article>`;
             });
+
             container.innerHTML = htmlContent;
             updateHeroBanner('overview');
         }
@@ -523,11 +689,12 @@
         function renderCharts() {
             if (!recordsData || recordsData.length === 0) return;
             let categoryTotals = { maintain: 0, repair: 0, upgrade: 0 };
-            recordsData.forEach(r => { if (categoryTotals[r.type] !== undefined) categoryTotals[r.type] += r.totalCost; });
+            recordsData.forEach(r => {
+                if (categoryTotals[r.type] !== undefined) categoryTotals[r.type] += r.totalCost;
+            });
 
-            // 設定暗黑模式的全域文字顏色
-            Chart.defaults.color = '#8B949E';
-            Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.05)';
+            Chart.defaults.color = '#4B586E';
+            Chart.defaults.borderColor = '#E5EAF1';
 
             const pieCtx = document.getElementById('pieChart');
             if (pieChartInst) pieChartInst.destroy();
@@ -537,15 +704,29 @@
                     labels: ['定期保養', '維修耗材', '改裝升級'],
                     datasets: [{
                         data: [categoryTotals.maintain, categoryTotals.repair, categoryTotals.upgrade],
-                        // 替換為賽道螢光色系：螢光綠、賽道紅、霓虹紫
-                        backgroundColor: ['#00E676', '#FF3366', '#B388FF'],
-                        borderWidth: 2,
-                        borderColor: '#161B22' // 配合卡片底色
+                        backgroundColor: ['#1D7A52', '#C93B2B', '#5B4BB7'],
+                        borderWidth: 3,
+                        borderColor: '#FFFFFF'
                     }]
                 },
                 options: {
-                    responsive: true, maintainAspectRatio: false, cutout: '75%',
-                    plugins: { legend: { position: 'right', labels: { usePointStyle: true, font: { family: 'Inter', size: 12 } } } }
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 16,
+                                color: '#161E2E',
+                                font: { family: "'Barlow', 'Noto Sans TC', sans-serif", size: 13, weight: 600 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: { label: c => `${c.label}：NT$ ${c.raw.toLocaleString()}` }
+                        }
+                    }
                 }
             });
 
@@ -562,17 +743,37 @@
                     datasets: [{
                         label: '單次進廠花費',
                         data: barData,
-                        // 替換為性能藍漸層感
-                        backgroundColor: '#00A2FF',
-                        borderRadius: 6
+                        backgroundColor: '#0F52BA',
+                        hoverBackgroundColor: '#0B3F91',
+                        borderRadius: 4
                     }]
                 },
                 options: {
-                    responsive: true, maintainAspectRatio: false,
-                    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => `NT$ ${c.raw.toLocaleString()}` } } },
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { callbacks: { label: c => `NT$ ${c.raw.toLocaleString()}` } }
+                    },
                     scales: {
-                        y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)', borderDash: [5, 5] }, ticks: { font: { family: 'Inter', size: 11 }, callback: v => (v / 1000) + 'k' } },
-                        x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 10 }, maxRotation: 45, minRotation: 45 } }
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#E5EAF1' },
+                            ticks: {
+                                color: '#4B586E',
+                                font: { family: "'Barlow', sans-serif", size: 11 },
+                                callback: v => (v / 1000) + 'k'
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                color: '#4B586E',
+                                font: { family: "'Barlow', sans-serif", size: 10 },
+                                maxRotation: 45,
+                                minRotation: 45
+                            }
+                        }
                     }
                 }
             });
@@ -592,15 +793,55 @@
 
             const buildPolicyHtml = (ins, isCurrent) => {
                 let itemsHtml = '';
-                ins.items.forEach(item => { itemsHtml += `<div class="list-item" style="display: flex; flex-direction: column; align-items: flex-start;"><div style="width: 100%; display: flex; justify-content: space-between; margin-bottom: 4px;"><span class="item-main" style="font-size: 13px;">${item.name}</span><span class="item-value num" style="color: var(--accent-blue);">NT$ ${item.premium ? item.premium.toLocaleString() : '0'}</span></div><span class="item-sub num">保額：${item.amount}</span></div>`; });
-                return `<div class="card" ${isCurrent ? 'style="border: 2px solid var(--accent-blue);"' : 'style="opacity: 0.9;"'}><div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-light); padding-bottom: 16px; margin-bottom: 8px;"><div style="font-size: 16px; font-weight: 700; color: var(--text-primary);"><i class="fa-solid fa-shield-halved" style="color: var(--accent-blue);"></i> ${ins.company} ${ins.type}</div><div class="num" style="font-size: 12px; background: #E5E7EB; padding: 4px 8px; border-radius: 6px; color: var(--text-secondary);">${ins.startDate.substring(0, 4)} 年保單</div></div><div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0;"><div style="display: flex; flex-direction: column;"><span style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">保險期間</span><span class="num" style="font-size: 13px; font-weight: 500;">${ins.startDate} ~ ${ins.endDate}</span></div><div style="display: flex; flex-direction: column; align-items: flex-end;"><span style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">年繳總保費</span><span class="num" style="font-size: 18px; font-weight: 700; color: var(--text-primary);">NT$ ${ins.premium.toLocaleString()}</span></div></div><div style="background: var(--bg-main); border-radius: 8px; padding: 0 16px; margin-top: 8px;">${itemsHtml}</div></div>`;
+                ins.items.forEach(item => {
+                    itemsHtml += `
+                    <div class="policy-item-row">
+                        <div class="policy-item-info">
+                            <span class="policy-item-name">${escapeHtml(item.name)}</span>
+                            <span class="policy-item-amount num">保額：${escapeHtml(item.amount)}</span>
+                        </div>
+                        <span class="policy-item-premium num">NT$ ${item.premium ? Number(item.premium).toLocaleString() : '0'}</span>
+                    </div>`;
+                });
+
+                return `
+                <article class="policy-card ${isCurrent ? 'policy-card--current' : 'policy-card--history'}">
+                    <div class="policy-head">
+                        <h2 class="policy-name">
+                            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                            ${escapeHtml(ins.company)} ${escapeHtml(ins.type)}
+                        </h2>
+                        <span class="policy-year-badge num">${escapeHtml(ins.startDate.substring(0, 4))} 年保單</span>
+                    </div>
+                    <div class="policy-meta-grid">
+                        <div class="policy-meta-block">
+                            <span class="policy-meta-label">保險期間</span>
+                            <span class="policy-period num">${escapeHtml(ins.startDate)} ~ ${escapeHtml(ins.endDate)}</span>
+                        </div>
+                        <div class="policy-meta-block policy-meta-block--end">
+                            <span class="policy-meta-label">年繳總保費</span>
+                            <span class="policy-total num-display">NT$ ${Number(ins.premium).toLocaleString()}</span>
+                        </div>
+                    </div>
+                    <div class="policy-items">
+                        ${itemsHtml}
+                    </div>
+                </article>`;
             };
 
-            let fullHtml = `<div style="margin-bottom: 12px; font-size: 13px; font-weight: 600; color: var(--text-secondary);">最新保單狀態：${isExpired ? '<span style="color:var(--accent-orange);">已過期</span>' : '<span style="color:var(--accent-green);">保障中</span>'}</div>${buildPolicyHtml(currentIns, true)}`;
+            const statusBadge = isExpired
+                ? '<span class="tag tag-repair">已過期</span>'
+                : '<span class="tag tag-maintain">保障中</span>';
+
+            let fullHtml = `<div class="ins-status-bar"><span>最新保單狀態</span>${statusBadge}</div>${buildPolicyHtml(currentIns, true)}`;
             if (historyIns.length > 0) {
                 let historyHtml = '';
                 historyIns.forEach(ins => historyHtml += buildPolicyHtml(ins, false));
-                fullHtml += `<button class="btn-history" id="btn-toggle-ins" onclick="toggleInsHistory()">檢視歷史保單 <i class="fa-solid fa-chevron-down"></i></button><div id="history-ins-container" class="hide">${historyHtml}</div>`;
+                fullHtml += `
+                <button type="button" class="btn-history" id="btn-toggle-ins" aria-expanded="false" onclick="toggleInsHistory()">
+                    檢視歷史保單 <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </button>
+                <div id="history-ins-container" class="hide">${historyHtml}</div>`;
             }
             container.innerHTML = fullHtml;
         }
@@ -608,34 +849,48 @@
         function toggleInsHistory() {
             const container = document.getElementById('history-ins-container');
             const btn = document.getElementById('btn-toggle-ins');
-            if (container.classList.contains('hide')) { container.classList.remove('hide'); btn.innerHTML = '隱藏歷史保單 <i class="fa-solid fa-chevron-up"></i>'; }
-            else { container.classList.add('hide'); btn.innerHTML = '檢視歷史保單 <i class="fa-solid fa-chevron-down"></i>'; }
+            if (container.classList.contains('hide')) {
+                container.classList.remove('hide');
+                btn.setAttribute('aria-expanded', 'true');
+                btn.innerHTML = '隱藏歷史保單 <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>';
+            } else {
+                container.classList.add('hide');
+                btn.setAttribute('aria-expanded', 'false');
+                btn.innerHTML = '檢視歷史保單 <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
+            }
         }
 
         function showManual() {
             document.getElementById('main-nav').classList.add('hide');
-            document.getElementById('main-hero').classList.add('hide');
-            document.getElementById('main-content').classList.add('hide');
+            document.getElementById('workspace-shell').classList.add('hide');
             document.getElementById('manual-content').classList.remove('hide');
+            document.title = '原廠保養里程表 | Elantra Sport (AD)';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function hideManual() {
             document.getElementById('main-nav').classList.remove('hide');
-            document.getElementById('main-hero').classList.remove('hide');
-            document.getElementById('main-content').classList.remove('hide');
+            document.getElementById('workspace-shell').classList.remove('hide');
             document.getElementById('manual-content').classList.add('hide');
+            document.title = '保養履歷 | Elantra Sport (AD)';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function runQuery() {
             const inputVal = document.getElementById('query-odo-input').value;
+            const resultDiv = document.getElementById('query-result');
+
             if (!inputVal || isNaN(inputVal)) {
-                alert('請輸入有效的里程數');
+                resultDiv.innerHTML = `
+                <div class="query-alert query-alert--error">
+                    <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                    <span>請輸入有效的里程數（數字）。</span>
+                </div>`;
+                resultDiv.classList.remove('hide');
                 return;
             }
 
-            const currentOdo = parseInt(inputVal);
+            const currentOdo = parseInt(inputVal, 10);
 
             customOdo = currentOdo;
             const today = new Date();
@@ -646,7 +901,7 @@
             let lastMilestone = Math.round(latestRecord.odo / 10000) * 10000;
             const match = latestRecord.title.match(/(\d+)\s*萬/);
             if (match) {
-                lastMilestone = parseInt(match[1]) * 10000;
+                lastMilestone = parseInt(match[1], 10) * 10000;
             }
 
             let targetMilestone = Math.floor(currentOdo / 10000) * 10000;
@@ -674,16 +929,15 @@
             });
 
             let resultHTML = `
-            <div style="font-weight: 700; color: var(--text-primary); margin-bottom: 12px; font-size: 15px;">
-                依據原廠說明書，車主您這次要做的是 <span style="color: var(--accent-blue);">${targetMilestone / 10000}萬公里</span> 的保養，應該更換：
+            <div class="query-result-lead">
+                依據原廠說明書，車主您這次要做的是 <span class="query-milestone num">${targetMilestone / 10000}萬公里</span> 的保養，應該更換：
             </div>
-            <ul style="padding-left: 0; margin-bottom: 20px; color: var(--text-secondary); list-style-type: none;">
-        `;
+            <ul class="query-item-list">`;
 
             let warningHTML = '';
 
             requiredItems.forEach(reqItem => {
-                resultHTML += `<li style="margin-bottom: 8px; font-weight: 600; color: var(--text-primary);"><i class="fa-solid fa-wrench" style="font-size: 12px; color: var(--accent-blue); margin-right: 8px;"></i>${reqItem.name}</li>`;
+                resultHTML += `<li><i class="fa-solid fa-wrench" aria-hidden="true"></i><span>${escapeHtml(reqItem.name)}</span></li>`;
 
                 let lastReplacedOdo = -1;
                 for (let record of recordsData) {
@@ -709,9 +963,9 @@
                     if (distanceSinceReplace >= 0 && distanceSinceReplace < (reqItem.interval * 0.8)) {
                         const replaceMilestone = (lastReplacedOdo / 10000).toFixed(1).replace('.0', '');
                         warningHTML += `
-                        <div style="margin-top: 8px; padding: 12px; background: #FFF4ED; border-left: 4px solid var(--accent-orange); border-radius: 6px; font-size: 13px; color: #9C3C0D; line-height: 1.6;">
-                            <i class="fa-solid fa-triangle-exclamation"></i>
-                            但您已在上次 <strong>${replaceMilestone}萬保養時</strong> (${lastReplacedOdo.toLocaleString()} km)，已更換過 <strong>${reqItem.name}</strong> 過了，請評估是否再次更換。
+                        <div class="query-alert query-alert--warn">
+                            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                            <span>但您已在上次 <strong>${replaceMilestone}萬保養時</strong> (${lastReplacedOdo.toLocaleString()} km)，已更換過 <strong>${escapeHtml(reqItem.name)}</strong> 過了，請評估是否再次更換。</span>
                         </div>`;
                     }
                 }
@@ -720,50 +974,60 @@
             resultHTML += `</ul>`;
 
             if (warningHTML) {
-                resultHTML += `<div style="font-weight: 700; color: var(--accent-orange); margin-bottom: 12px; font-size: 15px;">⚠️ 智慧重複更換提醒：</div>` + warningHTML;
+                resultHTML += `<div class="query-warning-heading">智慧重複更換提醒</div>` + warningHTML;
             } else {
                 resultHTML += `
-                <div style="margin-top: 12px; padding: 12px; background: #ECFDF5; border-left: 4px solid var(--accent-green); border-radius: 6px; font-size: 13px; color: #065F46;">
-                    <i class="fa-solid fa-circle-check"></i>
-                    歷史紀錄比對完成，無重複更換項目，建議按原廠規範執行。
+                <div class="query-alert query-alert--ok">
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    <span>歷史紀錄比對完成，無重複更換項目，建議按原廠規範執行。</span>
                 </div>`;
             }
 
-            const resultDiv = document.getElementById('query-result');
             resultDiv.innerHTML = resultHTML;
             resultDiv.classList.remove('hide');
         }
 
         function updateHeroBanner(target) {
+            const heroVal = document.getElementById('hero-main-val');
+            const heroUnit = document.querySelector('.hero-amount .unit');
+            const heroSub = document.getElementById('hero-sub-info');
+            const odoGauge = document.getElementById('odo-gauge');
+
+            heroVal.classList.remove('is-warning');
+
             if (target === 'overview' || target === 'query') {
                 document.getElementById('hero-title').innerText = '愛車當前總里程';
-                document.getElementById('hero-sub-info').style.display = 'flex';
+                heroSub.classList.remove('hide');
+                odoGauge.classList.remove('hide');
 
                 if (customOdo) {
-                    document.getElementById('hero-main-val').innerText = customOdo.toLocaleString();
+                    heroVal.innerText = customOdo.toLocaleString();
                     document.getElementById('next-service').innerText = (customOdo + 10000).toLocaleString() + ' km';
                     document.getElementById('last-record-label').innerText = '里程更新日期';
                     document.getElementById('total-count').innerText = customDate;
-                }
-                else if (recordsData && recordsData.length > 0) {
+                    updateOdoGauge(customOdo);
+                } else if (recordsData && recordsData.length > 0) {
                     const latestOdo = recordsData.reduce((prev, current) => (prev.odo > current.odo) ? prev : current).odo;
-                    document.getElementById('hero-main-val').innerText = latestOdo.toLocaleString();
+                    heroVal.innerText = latestOdo.toLocaleString();
                     document.getElementById('next-service').innerText = (latestOdo + 10000).toLocaleString() + ' km';
                     document.getElementById('last-record-label').innerText = '保養總次數';
                     document.getElementById('total-count').innerText = recordsData.length + ' 次';
+                    updateOdoGauge(latestOdo);
                 }
-                document.querySelector('.hero-amount .unit').innerText = 'km';
+                heroUnit.innerText = 'km';
             } else if (target === 'expenses') {
                 document.getElementById('hero-title').innerText = '歷史累計總花費';
                 if (recordsData && recordsData.length > 0) {
                     const totalSum = recordsData.reduce((sum, r) => sum + r.totalCost, 0);
-                    document.getElementById('hero-main-val').innerText = totalSum.toLocaleString();
+                    heroVal.innerText = totalSum.toLocaleString();
                 }
-                document.querySelector('.hero-amount .unit').innerText = 'NT$';
-                document.getElementById('hero-sub-info').style.display = 'none';
+                heroUnit.innerText = 'NT$';
+                heroSub.classList.add('hide');
+                odoGauge.classList.add('hide');
             } else if (target === 'insurance') {
                 document.getElementById('hero-title').innerText = '距離車險到期';
-                document.getElementById('hero-sub-info').style.display = 'none';
+                heroSub.classList.add('hide');
+                odoGauge.classList.add('hide');
                 if (insuranceData && insuranceData.length > 0) {
                     const currentIns = [...insuranceData].sort((a, b) => new Date(b.endDate) - new Date(a.endDate))[0];
                     const endDate = new Date(currentIns.endDate);
@@ -772,24 +1036,37 @@
                     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
                     if (diffDays > 0) {
-                        document.getElementById('hero-main-val').innerText = diffDays;
-                        document.querySelector('.hero-amount .unit').innerText = '天';
-                        document.getElementById('hero-main-val').style.color = 'var(--text-primary)';
+                        heroVal.innerText = diffDays;
+                        heroUnit.innerText = '天';
                     } else {
-                        document.getElementById('hero-main-val').innerText = '已過期';
-                        document.querySelector('.hero-amount .unit').innerText = '';
-                        document.getElementById('hero-main-val').style.color = 'var(--accent-orange)';
+                        heroVal.innerText = '已過期';
+                        heroUnit.innerText = '';
+                        heroVal.classList.add('is-warning');
                     }
                 }
             }
         }
 
         function navTo(target, el) {
-            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => {
+                n.classList.remove('active');
+                n.removeAttribute('aria-current');
+            });
             el.classList.add('active');
+            el.setAttribute('aria-current', 'page');
 
-            ['overview', 'expenses', 'query', 'insurance'].forEach(t => document.getElementById(t + '-content').classList.add('hide'));
+            ['overview', 'expenses', 'query', 'insurance'].forEach(t => {
+                document.getElementById(t + '-content').classList.add('hide');
+            });
             document.getElementById(target + '-content').classList.remove('hide');
+
+            const titles = {
+                overview: '保養履歷 | Elantra Sport (AD)',
+                expenses: '花費分析 | Elantra Sport (AD)',
+                query: '智慧保養顧問 | Elantra Sport (AD)',
+                insurance: '車險保單 | Elantra Sport (AD)'
+            };
+            document.title = titles[target] || 'Elantra Sport (AD)';
 
             updateHeroBanner(target);
 
