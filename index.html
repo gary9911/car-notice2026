@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>保養履歷 | Elantra Sport (AD)</title>
+    <title>P.01 履歷 | KAO ELANTRA AD 特刊</title>
 
-    <meta name="theme-color" content="#EEF1F5">
+    <meta name="theme-color" content="#F2F3EE">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -23,199 +23,199 @@
 <body>
     <a href="#main-content" class="skip-link visually-hidden">跳至主要內容</a>
 
-    <header class="site-header" id="site-header">
-        <div class="header-inner">
-            <div class="brand-lockup">
-                <div class="brand-badge" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
-                        stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 14l4-4" />
-                        <path d="M3.34 19a10 10 0 1 1 17.32 0" />
-                        <circle cx="12" cy="14" r="1.5" fill="currentColor" stroke="none" />
-                    </svg>
+    <header class="zine-header" id="site-header">
+        <div class="zine-header-inner">
+            <div class="masthead-lockup">
+                <div class="kao-brand-mark">
+                    <img src="assets/kao-logo.png" alt="KAO 專屬車主標誌" class="kao-logo-img">
                 </div>
-                <div class="brand-text">
-                    <span class="brand-name">Elantra Sport (AD)</span>
-                    <span class="brand-sub">車主保養履歷與養車工單</span>
+                <div class="masthead-title-group">
+                    <span class="masthead-wordmark">ELANTRA AD</span>
+                    <div class="masthead-issue">
+                        <span class="issue-vol num" id="issue-vol">VOL.36</span>
+                        <span class="issue-years num" id="summary-span">2019–2026</span>
+                    </div>
                 </div>
             </div>
 
-            <nav class="top-nav" id="main-nav" aria-label="主要功能">
+            <nav class="top-nav" id="main-nav" aria-label="雜誌頁次導覽">
                 <button type="button" class="nav-item active" aria-current="page" onclick="navTo('overview', this)">
-                    <i class="fa-solid fa-list-check" aria-hidden="true"></i><span>履歷</span>
+                    <span class="nav-folio num">P.01</span>
+                    <span class="nav-label">履歷</span>
                 </button>
                 <button type="button" class="nav-item" onclick="navTo('expenses', this)">
-                    <i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>花費</span>
+                    <span class="nav-folio num">P.02</span>
+                    <span class="nav-label">花費</span>
                 </button>
                 <button type="button" class="nav-item" onclick="navTo('query', this)">
-                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>查詢</span>
+                    <span class="nav-folio num">P.03</span>
+                    <span class="nav-label">顧問</span>
                 </button>
                 <button type="button" class="nav-item" onclick="navTo('insurance', this)">
-                    <i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span>保險</span>
+                    <span class="nav-folio num">P.04</span>
+                    <span class="nav-label">保單</span>
                 </button>
             </nav>
         </div>
     </header>
 
     <div class="app-container">
-        <div class="workspace-grid" id="workspace-shell">
-            <aside class="cluster-rail" id="cluster-rail" aria-label="車輛儀表摘要">
-                <section class="hero-section" id="main-hero" aria-label="核心數據儀表">
-                    <div class="cluster-topbar">
-                        <span class="cluster-model">HYUNDAI AD 1.6T</span>
-                        <span class="cluster-status"><span class="status-dot" aria-hidden="true"></span><span
-                                id="cluster-status-text">紀錄同步中</span></span>
+        <section class="zine-hero-spread" id="main-hero" aria-label="車輛封面與規格現況">
+            <div class="hero-visual-frame">
+                <div class="hero-art-stage">
+                    <img src="assets/elantra-hero.jpg" alt="Hyundai Elantra Sport (AD) 日系改裝雜誌單色網點封面插畫"
+                        class="hero-car-art">
+                    <div class="hero-tape-badge num" id="hero-tape-val">-- km</div>
+                    <div class="hero-red-stamp">長期耐久實測</div>
+                    <div class="hero-kao-seal">
+                        <img src="assets/kao-logo.png" alt="" aria-hidden="true">
+                        <span>SPEC EDITION</span>
                     </div>
+                </div>
+                <div class="hero-vertical-rail" aria-hidden="true">
+                    <span class="vertical-caption">長期耐久整備紀錄</span>
+                    <div class="hazard-stripes"></div>
+                </div>
+            </div>
 
-                    <div class="hero-title" id="hero-title">愛車當前總里程</div>
-                    <div class="hero-amount">
-                        <span class="num-display" id="hero-main-val">--</span>
-                        <span class="unit">km</span>
-                    </div>
-
-                    <div class="odo-gauge" id="odo-gauge">
-                        <div class="odo-gauge-head">
-                            <span>萬公里區間進度</span>
-                            <strong class="num" id="odo-bracket-label">--</strong>
-                        </div>
-                        <div class="odo-track" role="progressbar" id="odo-progressbar" aria-label="目前萬公里保養區間進度"
-                            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                            <div class="odo-fill" id="odo-fill"></div>
-                        </div>
-                        <div class="odo-ticks num" aria-hidden="true">
-                            <span id="odo-tick-start">--</span>
-                            <span id="odo-tick-mid">--</span>
-                            <span id="odo-tick-end">--</span>
-                        </div>
-                    </div>
-
-                    <div class="hero-sub-info" id="hero-sub-info">
-                        <div class="hero-metric">
-                            <span>預計下次保養</span>
-                            <strong class="num metric-accent" id="next-service">-- km</strong>
-                        </div>
-                        <div class="hero-metric">
-                            <span id="last-record-label">保養總次數</span>
-                            <strong class="num" id="total-count">-- 次</strong>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="dossier-summary" id="dossier-summary" aria-label="車輛檔案概覽">
-                    <div class="dossier-summary-title">車輛檔案概覽</div>
-                    <dl class="dossier-kv-list">
-                        <div class="dossier-kv">
-                            <dt>紀錄區間</dt>
-                            <dd class="num" id="summary-span">--</dd>
-                        </div>
-                        <div class="dossier-kv">
-                            <dt>累計養車花費</dt>
-                            <dd class="num" id="summary-spend">--</dd>
-                        </div>
-                        <div class="dossier-kv">
-                            <dt>車險到期日</dt>
-                            <dd class="num" id="summary-ins-end">--</dd>
-                        </div>
-                    </dl>
-                </section>
-            </aside>
-
-            <main id="main-content" tabindex="-1">
-                <div id="overview-content">
-                    <div class="section-header">
-                        <div>
-                            <h1 class="section-heading">保養與維修履歷</h1>
-                            <p class="section-desc" id="overview-count-desc">依進廠日期由新到舊排列</p>
-                        </div>
-                        <button type="button" class="btn-manual" onclick="showManual()">
-                            <i class="fa-solid fa-book-open" aria-hidden="true"></i> 原廠保養里程表
-                        </button>
-                    </div>
-                    <div id="records-container" class="record-list"></div>
+            <aside class="hero-spec-box" aria-label="車輛核心規格與統計">
+                <div class="spec-box-head">
+                    <span class="spec-box-head-title">VEHICLE SPEC // 現況</span>
+                    <span class="spec-box-head-sub">AD 1.6T</span>
                 </div>
 
-                <div id="expenses-content" class="hide">
-                    <div class="section-header">
-                        <div>
-                            <h1 class="section-heading">養車花費分析</h1>
-                            <p class="section-desc">依定期保養、維修耗材與升級項目統計</p>
+                <div class="spec-rows">
+                    <div class="spec-row spec-row--primary">
+                        <span class="spec-label" id="hero-title">總里程</span>
+                        <strong class="spec-val-hero num-display">
+                            <span id="hero-main-val">--</span>
+                            <span class="unit">km</span>
+                        </strong>
+                    </div>
+
+                    <div class="hero-sub-rows" id="hero-sub-info">
+                        <div class="spec-row">
+                            <span class="spec-label">下次定保</span>
+                            <strong class="spec-val spec-val--red num-display" id="next-service">-- km</strong>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label" id="last-record-label">累計進廠</span>
+                            <strong class="spec-val num-display" id="total-count">-- 回</strong>
                         </div>
                     </div>
 
-                    <section class="card">
-                        <h2 class="card-title">費用分佈比例</h2>
-                        <p class="card-subtitle">依保養、耗材維修、改裝分類</p>
+                    <div class="spec-row">
+                        <span class="spec-label">累計投入</span>
+                        <strong class="spec-val spec-val--sm num-display" id="summary-spend">NT$ --</strong>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">車險效期</span>
+                        <strong class="spec-val spec-val--sm num-display" id="summary-ins-end">--</strong>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-manual" onclick="showManual()">
+                    <i class="fa-solid fa-book-open" aria-hidden="true"></i> 原廠保養表
+                </button>
+            </aside>
+        </section>
+
+        <main id="main-content" tabindex="-1">
+            <div id="overview-content">
+                <h1 class="visually-hidden">Elantra Sport (AD) 保養與維修履歷特刊</h1>
+                <div id="records-container"></div>
+            </div>
+
+            <div id="expenses-content" class="hide">
+                <div class="zine-section-bar">
+                    <h1 class="zine-section-title">
+                        <span class="zine-section-code num">P.02</span>
+                        <span>SPEC &amp; COST // 養車花費分析</span>
+                    </h1>
+                    <span class="zine-section-meta">依定保、維修耗材與改裝升級統計</span>
+                </div>
+
+                <div class="expenses-grid">
+                    <section class="zine-panel">
+                        <h2 class="panel-title">費用分佈比例</h2>
+                        <p class="panel-subtitle">依保養、耗材維修、改裝分類</p>
                         <div class="chart-container"><canvas id="pieChart" aria-label="費用分佈比例圓餅圖"></canvas></div>
                     </section>
 
-                    <section class="card">
-                        <h2 class="card-title">歷次進廠花費 (時間軸)</h2>
-                        <p class="card-subtitle">單次進廠總金額走勢</p>
+                    <section class="zine-panel">
+                        <h2 class="panel-title">歷次進廠花費 (時間軸)</h2>
+                        <p class="panel-subtitle">單次進廠總金額走勢（萬元以上大整備以筑波紅標示）</p>
                         <div class="chart-container chart-container--bar"><canvas id="barChart"
                                 aria-label="歷次進廠花費長條圖"></canvas></div>
                     </section>
                 </div>
+            </div>
 
-                <div id="query-content" class="hide">
-                    <div class="section-header">
-                        <div>
-                            <h1 class="section-heading">智慧保養顧問</h1>
-                            <p class="section-desc">對照原廠保養里程表與歷史工單，避免重複更換耗材</p>
-                        </div>
-                    </div>
+            <div id="query-content" class="hide">
+                <div class="zine-section-bar">
+                    <h1 class="zine-section-title">
+                        <span class="zine-section-code num">P.03</span>
+                        <span>ADVISOR // 智慧保養顧問</span>
+                    </h1>
+                    <span class="zine-section-meta">比對原廠規範與歷史工單，避免重複更換</span>
+                </div>
 
-                    <section class="card">
-                        <h2 class="card-title">
-                            <i class="fa-solid fa-robot" style="color: var(--accent-cobalt);" aria-hidden="true"></i>
-                            里程項目比對
-                        </h2>
+                <section class="zine-panel">
+                    <h2 class="panel-title">
+                        <i class="fa-solid fa-wrench" style="color: var(--tsukuba-red);" aria-hidden="true"></i>
+                        里程項目比對
+                    </h2>
 
-                        <div class="query-form-group">
-                            <label for="query-odo-input" class="query-label">請輸入進廠時的里程數</label>
-                            <div class="query-input-row">
-                                <div class="query-input-wrap">
-                                    <input type="number" id="query-odo-input" class="query-input num"
-                                        placeholder="例如：160000" inputmode="numeric" min="0"
-                                        onkeydown="if (event.key === 'Enter') runQuery()">
-                                    <span class="query-input-unit" aria-hidden="true">km</span>
-                                </div>
-                                <button type="button" class="btn-primary" onclick="runQuery()">送出比對</button>
+                    <div class="query-form-group">
+                        <label for="query-odo-input" class="query-label">請輸入進廠時的里程數</label>
+                        <div class="query-input-row">
+                            <div class="query-input-wrap">
+                                <input type="number" id="query-odo-input" class="query-input num"
+                                    placeholder="例如：160000" inputmode="numeric" min="0"
+                                    onkeydown="if (event.key === 'Enter') runQuery()">
+                                <span class="query-input-unit" aria-hidden="true">km</span>
                             </div>
-                        </div>
-
-                        <div id="query-result" class="query-result hide" aria-live="polite"></div>
-                    </section>
-                </div>
-
-                <div id="insurance-content" class="hide">
-                    <div class="section-header">
-                        <div>
-                            <h1 class="section-heading">車險保單紀錄</h1>
-                            <p class="section-desc">檢視現行保障內容與歷年投保明細</p>
+                            <button type="button" class="btn-primary" onclick="runQuery()">送出比對</button>
                         </div>
                     </div>
-                    <div id="insurance-container"></div>
-                </div>
-            </main>
-        </div>
 
-        <section id="manual-content" class="manual-view hide" aria-label="原廠保養里程建議表">
+                    <div id="query-result" class="query-result hide" aria-live="polite"></div>
+                </section>
+            </div>
+
+            <div id="insurance-content" class="hide">
+                <div class="zine-section-bar">
+                    <h1 class="zine-section-title">
+                        <span class="zine-section-code num">P.04</span>
+                        <span>INSURANCE // 車險保單明細</span>
+                    </h1>
+                    <span class="zine-section-meta">檢視現行保障內容與歷年投保紀錄</span>
+                </div>
+                <div id="insurance-container"></div>
+            </div>
+        </main>
+
+        <section id="manual-content" class="hide" aria-label="原廠保養里程建議表">
             <button type="button" class="btn-history btn-back" onclick="hideManual()">
-                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> 返回履歷首頁
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> 返回雜誌主頁
             </button>
 
-            <div class="card">
-                <h1 class="card-title" style="font-size: 20px;">
-                    <i class="fa-solid fa-book" style="color: var(--accent-cobalt);" aria-hidden="true"></i>
-                    Elantra Sport (AD) 原廠保養里程建議表
+            <div class="zine-section-bar">
+                <h1 class="zine-section-title">
+                    <span class="zine-section-code">MANUAL</span>
+                    <span>Elantra Sport (AD) 原廠保養里程建議表</span>
                 </h1>
+                <span class="zine-section-meta">1 – 24 萬公里原廠規範拉頁</span>
+            </div>
+
+            <div class="zine-panel">
                 <div class="manual-legend">
                     <span class="legend-item">
-                        <span class="legend-pill legend-pill--i" aria-hidden="true">I</span>
+                        <span class="legend-square legend-square--i" aria-hidden="true">I</span>
                         檢查 (Inspect)
                     </span>
                     <span class="legend-item">
-                        <span class="legend-pill legend-pill--r" aria-hidden="true">R</span>
+                        <span class="legend-square legend-square--r" aria-hidden="true">R</span>
                         更換 (Replace)
                     </span>
                 </div>
@@ -552,11 +552,32 @@
         </section>
     </div>
 
+    <footer class="zine-footer">
+        <div class="zine-footer-inner">
+            <div class="footer-brand">
+                <img src="assets/kao-logo.png" alt="KAO 發行印記" class="footer-kao-logo">
+                <span class="footer-colophon">KAO GARAGE EDITION // HYUNDAI ELANTRA SPORT (AD) 長期耐久整備誌</span>
+            </div>
+            <div class="footer-crop num" aria-hidden="true">
+                <span>+ PRINT SPEC SHEET</span>
+                <span id="footer-vol">ISSUE 036</span>
+            </div>
+        </div>
+    </footer>
+
     <script>
         let recordsData = [];
         let insuranceData = [];
         let customOdo = null;
         let customDate = null;
+        let currentTab = 'overview';
+
+        const tabTitles = {
+            overview: 'P.01 履歷 | KAO ELANTRA AD 特刊',
+            expenses: 'P.02 花費 | KAO ELANTRA AD 特刊',
+            query: 'P.03 顧問 | KAO ELANTRA AD 特刊',
+            insurance: 'P.04 保單 | KAO ELANTRA AD 特刊'
+        };
 
         function escapeHtml(value) {
             return String(value ?? '')
@@ -565,6 +586,11 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+        }
+
+        function formatShortKm(odo) {
+            const k = odo / 1000;
+            return (Number.isInteger(k) ? k : k.toFixed(1).replace(/\.0$/, '')) + 'K';
         }
 
         async function loadData() {
@@ -589,17 +615,17 @@
         }
 
         function updateDossierSummary() {
-            const statusText = document.getElementById('cluster-status-text');
             if (recordsData.length > 0) {
                 const dates = recordsData.map(r => r.date).sort();
                 const firstYear = dates[0].substring(0, 4);
                 const lastYear = dates[dates.length - 1].substring(0, 4);
                 const totalSum = recordsData.reduce((sum, r) => sum + r.totalCost, 0);
+                const countStr = String(recordsData.length).padStart(2, '0');
 
-                document.getElementById('summary-span').innerText = `${firstYear} – ${lastYear}`;
+                document.getElementById('issue-vol').innerText = `VOL.${countStr}`;
+                document.getElementById('footer-vol').innerText = `ISSUE ${String(recordsData.length).padStart(3, '0')}`;
+                document.getElementById('summary-span').innerText = `${firstYear}–${lastYear}`;
                 document.getElementById('summary-spend').innerText = `NT$ ${totalSum.toLocaleString()}`;
-                document.getElementById('overview-count-desc').innerText = `共 ${recordsData.length} 筆工單紀錄，依進廠日期由新到舊排列`;
-                statusText.innerText = `最新紀錄 ${dates[dates.length - 1]}`;
             }
 
             if (insuranceData.length > 0) {
@@ -608,79 +634,123 @@
             }
         }
 
-        function updateOdoGauge(odoValue) {
-            const bracketStart = Math.floor(odoValue / 10000) * 10000;
-            const bracketEnd = bracketStart + 10000;
-            const bracketMid = bracketStart + 5000;
-            const progressPct = Math.min(100, Math.max(0, Math.round(((odoValue - bracketStart) / 10000) * 100)));
-
-            document.getElementById('odo-bracket-label').innerText = `${(bracketStart / 10000)}萬 – ${(bracketEnd / 10000)}萬 km`;
-            document.getElementById('odo-fill').style.inlineSize = `${progressPct}%`;
-            document.getElementById('odo-progressbar').setAttribute('aria-valuenow', String(progressPct));
-            document.getElementById('odo-tick-start').innerText = `${bracketStart.toLocaleString()}`;
-            document.getElementById('odo-tick-mid').innerText = `${bracketMid.toLocaleString()}`;
-            document.getElementById('odo-tick-end').innerText = `${bracketEnd.toLocaleString()} km`;
-        }
-
         function renderOverview() {
             const container = document.getElementById('records-container');
             if (!recordsData || recordsData.length === 0) return;
 
-            let htmlContent = '';
             const typeConfig = {
-                maintain: { text: '定保', class: 'tag-maintain', cardClass: 'record-ticket--maintain', icon: 'fa-wrench' },
-                repair: { text: '維修／耗材', class: 'tag-repair', cardClass: 'record-ticket--repair', icon: 'fa-triangle-exclamation' },
-                upgrade: { text: '升級', class: 'tag-upgrade', cardClass: 'record-ticket--upgrade', icon: 'fa-arrow-up-right-dots' }
+                maintain: { text: '定保', class: 'tag-maintain' },
+                repair: { text: '維修', class: 'tag-repair' },
+                upgrade: { text: '升級', class: 'tag-upgrade' }
             };
 
             const sortedRecords = [...recordsData].sort((a, b) => new Date(b.date) - new Date(a.date));
+            const leadRecord = sortedRecords[0];
+            const sideRecords = sortedRecords.slice(1, 3);
+            const archiveRecords = sortedRecords.slice(3);
 
-            sortedRecords.forEach(record => {
-                const config = typeConfig[record.type] || typeConfig['maintain'];
+            const leadConfig = typeConfig[leadRecord.type] || typeConfig.maintain;
+            const leadItemsDesc = leadRecord.items.map(i => `${escapeHtml(i.name)}：${escapeHtml(i.desc)}`).join(' / ');
 
+            let sideHtml = '';
+            sideRecords.forEach(record => {
+                const cfg = typeConfig[record.type] || typeConfig.maintain;
+                const descLine = record.items.map(i => escapeHtml(i.desc)).join('、');
+                sideHtml += `
+                <article class="side-entry">
+                    <div class="side-entry-top">
+                        <div>
+                            <time class="side-entry-date num" datetime="${escapeHtml(record.date)}">${escapeHtml(record.date.replace(/-/g, '.'))}</time>
+                            <span class="side-entry-km num"> / ${Number(record.odo).toLocaleString()} km</span>
+                        </div>
+                        <span class="tag ${cfg.class}">${cfg.text}</span>
+                    </div>
+                    <div class="side-entry-headline">
+                        <h2 class="side-entry-title">${escapeHtml(record.title)}</h2>
+                        <span class="side-entry-cost num-display">NT$ ${Number(record.totalCost).toLocaleString()}</span>
+                    </div>
+                    <p class="side-entry-desc">${descLine}</p>
+                </article>`;
+            });
+
+            let archiveHtml = '';
+            archiveRecords.forEach(record => {
+                const cfg = typeConfig[record.type] || typeConfig.maintain;
                 let itemsHtml = '';
                 record.items.forEach(item => {
                     itemsHtml += `
-                    <div class="record-item-row">
+                    <div class="archive-item-row">
                         <span class="item-main">${escapeHtml(item.name)}</span>
                         <span class="item-sub">${escapeHtml(item.desc)}</span>
                     </div>`;
                 });
 
-                let remarkHtml = '';
-                if (record.remark) {
-                    remarkHtml = `
-                    <div class="record-remark">
-                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-                        <span>${escapeHtml(record.remark)}</span>
-                    </div>`;
-                }
+                const remarkHtml = record.remark
+                    ? `<div class="archive-remark">${escapeHtml(record.remark)}</div>`
+                    : '';
 
-                htmlContent += `
-                <article class="record-ticket ${config.cardClass}">
-                    <div class="record-meta-bar">
-                        <div class="record-meta-group">
-                            <time class="record-date num" datetime="${escapeHtml(record.date)}">${escapeHtml(record.date)}</time>
-                            <span class="record-odo num">${Number(record.odo).toLocaleString()} km</span>
+                archiveHtml += `
+                <article class="archive-entry">
+                    <div class="archive-entry-top">
+                        <div class="archive-meta">
+                            <span class="archive-km-badge num">${formatShortKm(record.odo)}</span>
+                            <time class="archive-date num" datetime="${escapeHtml(record.date)}">${escapeHtml(record.date.replace(/-/g, '.'))}</time>
+                            <span class="archive-date num">${Number(record.odo).toLocaleString()} km</span>
                         </div>
-                        <span class="tag ${config.class}">
-                            <i class="fa-solid ${config.icon}" aria-hidden="true"></i>${config.text}
-                        </span>
+                        <span class="tag ${cfg.class}">${cfg.text}</span>
                     </div>
-                    <div class="record-headline">
-                        <h2 class="record-title">${escapeHtml(record.title)}</h2>
-                        <div class="record-cost num-display">
-                            <span class="record-cost-currency">NT$</span>${Number(record.totalCost).toLocaleString()}
-                        </div>
+                    <div class="archive-headline">
+                        <h3 class="archive-title">${escapeHtml(record.title)}</h3>
+                        <span class="archive-cost num-display">NT$ ${Number(record.totalCost).toLocaleString()}</span>
                     </div>
-                    <div class="record-items">
+                    <div class="archive-items">
                         ${itemsHtml}
                     </div>
                     ${remarkHtml}
                 </article>`;
             });
 
-            container.innerHTML = htmlContent;
+            container.innerHTML = `
+            <section class="editorial-feature-wrap" aria-label="最新重點整備專題">
+                <span class="feature-kicker">大整備 FEATURE // 最新工單焦點</span>
+                <div class="editorial-feature-grid">
+                    <article class="feature-spotlight">
+                        <div class="feature-spotlight-main">
+                            <div class="feature-big-km num-display">${formatShortKm(leadRecord.odo)}</div>
+                            <div class="feature-body">
+                                <div class="feature-meta-line">
+                                    <span class="tag ${leadConfig.class}">${leadConfig.text}</span>
+                                    <time class="num" datetime="${escapeHtml(leadRecord.date)}">${escapeHtml(leadRecord.date.replace(/-/g, '.'))}</time>
+                                    <span class="num">${Number(leadRecord.odo).toLocaleString()} km</span>
+                                </div>
+                                <h2 class="feature-title">${escapeHtml(leadRecord.title)}</h2>
+                                <p class="feature-items-text">${leadItemsDesc}</p>
+                            </div>
+                        </div>
+                        <div class="feature-footer">
+                            <span class="feature-remark">${leadRecord.remark ? escapeHtml(leadRecord.remark) : '最新一次進廠工單紀錄'}</span>
+                            <strong class="feature-cost num-display">NT$ ${Number(leadRecord.totalCost).toLocaleString()}</strong>
+                        </div>
+                    </article>
+                    <div class="feature-side-stack">
+                        ${sideHtml}
+                    </div>
+                </div>
+            </section>
+
+            <section aria-label="完整歷次整備紀錄">
+                <div class="zine-section-bar">
+                    <h2 class="zine-section-title">
+                        <span class="zine-section-code num">ARCHIVE</span>
+                        <span>歷次整備完全紀錄</span>
+                    </h2>
+                    <span class="zine-section-meta num">共 ${sortedRecords.length} 回進廠工單，依日期由新到舊排列</span>
+                </div>
+                <div class="archive-grid">
+                    ${archiveHtml}
+                </div>
+            </section>`;
+
             updateHeroBanner('overview');
         }
 
@@ -693,8 +763,8 @@
                 if (categoryTotals[r.type] !== undefined) categoryTotals[r.type] += r.totalCost;
             });
 
-            Chart.defaults.color = '#4B586E';
-            Chart.defaults.borderColor = '#E5EAF1';
+            Chart.defaults.color = '#26282E';
+            Chart.defaults.borderColor = '#C8CBC3';
 
             const pieCtx = document.getElementById('pieChart');
             if (pieChartInst) pieChartInst.destroy();
@@ -704,23 +774,24 @@
                     labels: ['定期保養', '維修耗材', '改裝升級'],
                     datasets: [{
                         data: [categoryTotals.maintain, categoryTotals.repair, categoryTotals.upgrade],
-                        backgroundColor: ['#1D7A52', '#C93B2B', '#5B4BB7'],
-                        borderWidth: 3,
-                        borderColor: '#FFFFFF'
+                        backgroundColor: ['#1A4BFF', '#E60012', '#FFD400'],
+                        borderWidth: 2,
+                        borderColor: '#0E0F12'
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    cutout: '70%',
+                    cutout: '66%',
                     plugins: {
                         legend: {
                             position: 'right',
                             labels: {
-                                usePointStyle: true,
-                                padding: 16,
-                                color: '#161E2E',
-                                font: { family: "'Barlow', 'Noto Sans TC', sans-serif", size: 13, weight: 600 }
+                                usePointStyle: false,
+                                boxWidth: 14,
+                                padding: 14,
+                                color: '#0E0F12',
+                                font: { family: "'Noto Sans TC', 'Barlow', sans-serif", size: 13, weight: 700 }
                             }
                         },
                         tooltip: {
@@ -733,6 +804,7 @@
             const ascRecords = [...recordsData].sort((a, b) => new Date(a.date) - new Date(b.date));
             const barLabels = ascRecords.map(r => r.date.substring(0, 7));
             const barData = ascRecords.map(r => r.totalCost);
+            const barColors = barData.map(v => v >= 10000 ? '#E60012' : '#0E0F12');
 
             const barCtx = document.getElementById('barChart');
             if (barChartInst) barChartInst.destroy();
@@ -743,9 +815,8 @@
                     datasets: [{
                         label: '單次進廠花費',
                         data: barData,
-                        backgroundColor: '#0F52BA',
-                        hoverBackgroundColor: '#0B3F91',
-                        borderRadius: 4
+                        backgroundColor: barColors,
+                        borderRadius: 0
                     }]
                 },
                 options: {
@@ -758,18 +829,18 @@
                     scales: {
                         y: {
                             beginAtZero: true,
-                            grid: { color: '#E5EAF1' },
+                            grid: { color: '#D3D6CE' },
                             ticks: {
-                                color: '#4B586E',
-                                font: { family: "'Barlow', sans-serif", size: 11 },
+                                color: '#26282E',
+                                font: { family: "'Barlow', sans-serif", size: 11, weight: 600 },
                                 callback: v => (v / 1000) + 'k'
                             }
                         },
                         x: {
                             grid: { display: false },
                             ticks: {
-                                color: '#4B586E',
-                                font: { family: "'Barlow', sans-serif", size: 10 },
+                                color: '#26282E',
+                                font: { family: "'Barlow', sans-serif", size: 10, weight: 600 },
                                 maxRotation: 45,
                                 minRotation: 45
                             }
@@ -800,12 +871,12 @@
                             <span class="policy-item-name">${escapeHtml(item.name)}</span>
                             <span class="policy-item-amount num">保額：${escapeHtml(item.amount)}</span>
                         </div>
-                        <span class="policy-item-premium num">NT$ ${item.premium ? Number(item.premium).toLocaleString() : '0'}</span>
+                        <span class="policy-item-premium num-display">NT$ ${item.premium ? Number(item.premium).toLocaleString() : '0'}</span>
                     </div>`;
                 });
 
                 return `
-                <article class="policy-card ${isCurrent ? 'policy-card--current' : 'policy-card--history'}">
+                <article class="policy-card ${isCurrent ? 'policy-card--current' : ''}">
                     <div class="policy-head">
                         <h2 class="policy-name">
                             <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
@@ -862,17 +933,19 @@
 
         function showManual() {
             document.getElementById('main-nav').classList.add('hide');
-            document.getElementById('workspace-shell').classList.add('hide');
+            document.getElementById('main-hero').classList.add('hide');
+            document.getElementById('main-content').classList.add('hide');
             document.getElementById('manual-content').classList.remove('hide');
-            document.title = '原廠保養里程表 | Elantra Sport (AD)';
+            document.title = '原廠保養表 | KAO ELANTRA AD 特刊';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function hideManual() {
             document.getElementById('main-nav').classList.remove('hide');
-            document.getElementById('workspace-shell').classList.remove('hide');
+            document.getElementById('main-hero').classList.remove('hide');
+            document.getElementById('main-content').classList.remove('hide');
             document.getElementById('manual-content').classList.add('hide');
-            document.title = '保養履歷 | Elantra Sport (AD)';
+            document.title = tabTitles[currentTab] || 'KAO ELANTRA AD 特刊';
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -989,45 +1062,43 @@
 
         function updateHeroBanner(target) {
             const heroVal = document.getElementById('hero-main-val');
-            const heroUnit = document.querySelector('.hero-amount .unit');
+            const heroUnit = document.querySelector('.spec-val-hero .unit');
             const heroSub = document.getElementById('hero-sub-info');
-            const odoGauge = document.getElementById('odo-gauge');
+            const tapeVal = document.getElementById('hero-tape-val');
 
             heroVal.classList.remove('is-warning');
 
             if (target === 'overview' || target === 'query') {
-                document.getElementById('hero-title').innerText = '愛車當前總里程';
+                document.getElementById('hero-title').innerText = '總里程';
                 heroSub.classList.remove('hide');
-                odoGauge.classList.remove('hide');
 
                 if (customOdo) {
                     heroVal.innerText = customOdo.toLocaleString();
+                    tapeVal.innerText = `${customOdo.toLocaleString()} km`;
                     document.getElementById('next-service').innerText = (customOdo + 10000).toLocaleString() + ' km';
-                    document.getElementById('last-record-label').innerText = '里程更新日期';
+                    document.getElementById('last-record-label').innerText = '里程更新日';
                     document.getElementById('total-count').innerText = customDate;
-                    updateOdoGauge(customOdo);
                 } else if (recordsData && recordsData.length > 0) {
                     const latestOdo = recordsData.reduce((prev, current) => (prev.odo > current.odo) ? prev : current).odo;
                     heroVal.innerText = latestOdo.toLocaleString();
+                    tapeVal.innerText = `${latestOdo.toLocaleString()} km`;
                     document.getElementById('next-service').innerText = (latestOdo + 10000).toLocaleString() + ' km';
-                    document.getElementById('last-record-label').innerText = '保養總次數';
-                    document.getElementById('total-count').innerText = recordsData.length + ' 次';
-                    updateOdoGauge(latestOdo);
+                    document.getElementById('last-record-label').innerText = '累計進廠';
+                    document.getElementById('total-count').innerText = recordsData.length + ' 回';
                 }
                 heroUnit.innerText = 'km';
             } else if (target === 'expenses') {
-                document.getElementById('hero-title').innerText = '歷史累計總花費';
+                document.getElementById('hero-title').innerText = '累計花費';
                 if (recordsData && recordsData.length > 0) {
                     const totalSum = recordsData.reduce((sum, r) => sum + r.totalCost, 0);
                     heroVal.innerText = totalSum.toLocaleString();
+                    tapeVal.innerText = `NT$ ${totalSum.toLocaleString()}`;
                 }
                 heroUnit.innerText = 'NT$';
                 heroSub.classList.add('hide');
-                odoGauge.classList.add('hide');
             } else if (target === 'insurance') {
-                document.getElementById('hero-title').innerText = '距離車險到期';
+                document.getElementById('hero-title').innerText = '車險倒數';
                 heroSub.classList.add('hide');
-                odoGauge.classList.add('hide');
                 if (insuranceData && insuranceData.length > 0) {
                     const currentIns = [...insuranceData].sort((a, b) => new Date(b.endDate) - new Date(a.endDate))[0];
                     const endDate = new Date(currentIns.endDate);
@@ -1038,16 +1109,19 @@
                     if (diffDays > 0) {
                         heroVal.innerText = diffDays;
                         heroUnit.innerText = '天';
+                        tapeVal.innerText = `保障剩餘 ${diffDays} 天`;
                     } else {
                         heroVal.innerText = '已過期';
                         heroUnit.innerText = '';
                         heroVal.classList.add('is-warning');
+                        tapeVal.innerText = '車險已過期';
                     }
                 }
             }
         }
 
         function navTo(target, el) {
+            currentTab = target;
             document.querySelectorAll('.nav-item').forEach(n => {
                 n.classList.remove('active');
                 n.removeAttribute('aria-current');
@@ -1060,13 +1134,7 @@
             });
             document.getElementById(target + '-content').classList.remove('hide');
 
-            const titles = {
-                overview: '保養履歷 | Elantra Sport (AD)',
-                expenses: '花費分析 | Elantra Sport (AD)',
-                query: '智慧保養顧問 | Elantra Sport (AD)',
-                insurance: '車險保單 | Elantra Sport (AD)'
-            };
-            document.title = titles[target] || 'Elantra Sport (AD)';
+            document.title = tabTitles[target] || 'KAO ELANTRA AD 特刊';
 
             updateHeroBanner(target);
 

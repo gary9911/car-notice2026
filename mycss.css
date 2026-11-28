@@ -1,57 +1,30 @@
 :root {
-    /* Elantra AD 技師工單與儀表日誌 — 色彩 Token */
-    --canvas-bg: #EEF1F5;
-    --surface-card: #FFFFFF;
-    --surface-subtle: #F6F8FB;
-    --border-hairline: #D4DCE6;
-    --border-soft: #E5EAF1;
+    /* SPEC-SHEET ISSUE 036 — 日系 JDM 改裝雜誌社論風五色印刷 Token */
+    --paper-stock: #F2F3EE;
+    --paper-pure: #F9FAF6;
+    --paper-muted: #E6E8E1;
+    --carbon-ink: #0E0F12;
+    --carbon-soft: #26282E;
+    --halftone-slate: #555961;
 
-    /* 核心主角：深鍛造石墨儀表總成 */
-    --cluster-bg: #151D2B;
-    --cluster-surface: #1D2738;
-    --cluster-border: rgba(255, 255, 255, 0.1);
-    --cluster-ink: #F8FAFC;
-    --cluster-muted: #94A3B8;
-    --cluster-accent: #60A5FA;
+    /* JDM 三原色印刷強調色 */
+    --tsukuba-red: #E60012;
+    --tsukuba-red-dark: #B8000E;
+    --pit-yellow: #FFD400;
+    --pit-yellow-soft: #FFF4B8;
+    --spec-blue: #1A4BFF;
+    --spec-blue-soft: #EBF0FF;
+    --spec-green: #0E7A4B;
+    --spec-green-soft: #E7F7EF;
 
-    /* 文字層級 */
-    --ink-primary: #161E2E;
-    --ink-secondary: #4B586E;
-    --ink-muted: #6C7A8F;
+    /* 印刷線寬與字體系統 */
+    --rule-heavy: 3px;
+    --rule-frame: 2px;
+    --rule-inner: 1.5px;
 
-    /* 語意功能色（對齊車廠工單與原廠保養表） */
-    --accent-cobalt: #0F52BA;
-    --accent-cobalt-hover: #0B3F91;
-    --accent-cobalt-tint: #EBF2FC;
-
-    --signal-red: #C93B2B;
-    --signal-red-tint: #FDF1F0;
-    --signal-red-border: #F4C7C3;
-
-    --spec-green: #1D7A52;
-    --spec-green-tint: #ECF7F1;
-    --spec-green-border: #BCE3CF;
-
-    --accent-indigo: #5B4BB7;
-    --accent-indigo-tint: #F2F0FC;
-    --accent-indigo-border: #D4CCF3;
-
-    --warn-amber: #9A5504;
-    --warn-amber-tint: #FFF7E6;
-    --warn-amber-border: #F2D091;
-
-    /* 依層級區分的圓角與陰影 */
-    --radius-cluster: 14px;
-    --radius-card: 10px;
-    --radius-control: 8px;
-    --radius-stamp: 4px;
-
-    --shadow-cluster: 0 14px 32px rgba(21, 29, 43, 0.16), 0 2px 6px rgba(21, 29, 43, 0.08);
-    --shadow-card: 0 1px 2px rgba(22, 30, 46, 0.04);
-
-    /* 字體系統 */
-    --font-sans: 'Barlow', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-display: 'Barlow Condensed', 'Barlow', 'Noto Sans TC', sans-serif;
+    --font-masthead: 'Archivo Black', 'Barlow Condensed', 'Noto Sans TC', sans-serif;
+    --font-display: 'Barlow Condensed', 'Noto Sans TC', sans-serif;
+    --font-sans: 'Noto Sans TC', 'Barlow', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 *,
@@ -63,24 +36,31 @@
 }
 
 html {
-    background-color: var(--canvas-bg);
-    color: var(--ink-primary);
+    background-color: var(--paper-stock);
+    color: var(--carbon-ink);
     font-family: var(--font-sans);
-    line-height: 1.55;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }
 
 body {
     min-block-size: 100dvb;
-    background-color: var(--canvas-bg);
-    color: var(--ink-primary);
-    padding-block-end: 48px;
+    background-color: var(--paper-stock);
+    /* 極細微的日雜印刷微網點質感，保持高對比與清晰度 */
+    background-image: radial-gradient(rgba(14, 15, 18, 0.045) 0.7px, transparent 0.7px);
+    background-size: 14px 14px;
+    color: var(--carbon-ink);
 }
 
-/* 等寬對齊數字 */
+img,
+canvas,
+svg {
+    display: block;
+}
+
 .num {
-    font-family: var(--font-sans);
+    font-family: 'Barlow', 'Noto Sans TC', sans-serif;
     font-variant-numeric: tabular-nums;
 }
 
@@ -89,7 +69,11 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
-/* 視覺隱藏（供螢幕閱讀器與跳至主內容連結使用） */
+.hide {
+    display: none !important;
+}
+
+/* 螢幕閱讀器專用與跳至主內容連結 */
 .visually-hidden:where(:not(:focus-within, :active)) {
     position: absolute;
     clip-path: inset(50%);
@@ -104,99 +88,120 @@ body {
 
 .skip-link:focus-visible {
     position: fixed;
-    inset-block-start: 12px;
-    inset-inline-start: 12px;
+    inset-block-start: 10px;
+    inset-inline-start: 10px;
     z-index: 2000;
     padding: 10px 16px;
-    background: var(--cluster-bg);
-    color: var(--cluster-ink);
-    border-radius: var(--radius-control);
+    background: var(--carbon-ink);
+    color: var(--pit-yellow);
     text-decoration: none;
-    font-weight: 600;
-    outline: 3px solid var(--accent-cobalt);
+    font-weight: 700;
+    border: 2px solid var(--pit-yellow);
+    outline: 3px solid var(--tsukuba-red);
     outline-offset: 2px;
 }
 
-/* 明確鍵盤焦點樣式 */
 :where(button, a, input, [tabindex="0"]):focus-visible {
-    outline: 2px solid var(--accent-cobalt);
+    outline: 2.5px solid var(--tsukuba-red);
     outline-offset: 2px;
-}
-
-.hide {
-    display: none !important;
 }
 
 /* ================================
-   頂部導覽與品牌列
+   頂部雜誌刊頭與頁次導覽 (Masthead)
    ================================ */
-.site-header {
+.zine-header {
     position: sticky;
     inset-block-start: 0;
     z-index: 100;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-block-end: 1px solid var(--border-hairline);
+    background: rgba(242, 243, 238, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-block-end: var(--rule-heavy) solid var(--carbon-ink);
 }
 
-.header-inner {
-    max-inline-size: 1160px;
+.zine-header-inner {
+    max-inline-size: 1220px;
     margin-inline: auto;
-    padding-inline: clamp(16px, 3vw, 32px);
+    padding-inline: clamp(14px, 3vw, 28px);
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: stretch;
     justify-content: space-between;
-    gap: 8px 24px;
-    min-block-size: 64px;
+    gap: 0 20px;
 }
 
-.brand-lockup {
+.masthead-lockup {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     padding-block: 10px;
     min-inline-size: 0;
 }
 
-.brand-badge {
-    display: grid;
-    place-items: center;
-    inline-size: 36px;
-    block-size: 36px;
-    border-radius: 8px;
-    background: var(--cluster-bg);
-    color: var(--cluster-ink);
+/* 使用者 KAO 書法 LOGO — 作為雜誌發行廠牌落款 */
+.kao-brand-mark {
+    display: flex;
+    align-items: center;
+    padding-inline-end: 14px;
+    border-inline-end: var(--rule-frame) solid var(--carbon-ink);
     flex: none;
 }
 
-.brand-text {
+.kao-logo-img {
+    block-size: 42px;
+    inline-size: auto;
+    object-fit: contain;
+}
+
+.masthead-title-group {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 12px;
     min-inline-size: 0;
 }
 
-.brand-name {
+.masthead-wordmark {
+    font-family: var(--font-masthead);
+    font-style: italic;
+    font-size: clamp(26px, 3.6vw, 42px);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    color: var(--carbon-ink);
+    white-space: nowrap;
+}
+
+.masthead-issue {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    flex: none;
+}
+
+.issue-vol {
+    background: var(--tsukuba-red);
+    color: #FFFFFF;
     font-family: var(--font-display);
-    font-size: 20px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    padding: 3px 7px;
+}
+
+.issue-years {
+    font-family: var(--font-display);
+    font-size: 13px;
     font-weight: 700;
-    letter-spacing: 0.02em;
+    color: var(--carbon-ink);
+    letter-spacing: 0.03em;
     line-height: 1.1;
-    color: var(--ink-primary);
 }
 
-.brand-sub {
-    font-size: 12px;
-    color: var(--ink-muted);
-    font-weight: 500;
-}
-
-/* 主要分頁導覽列（以偽元素底線標示選中，不單靠色彩） */
+/* 雜誌頁次導覽列 (P.01 – P.04) */
 .top-nav {
     display: flex;
     align-items: stretch;
-    gap: 4px;
     overflow-x: auto;
     scrollbar-width: none;
 }
@@ -210,604 +215,777 @@ body {
     appearance: none;
     background: transparent;
     border: 0;
+    border-inline-start: var(--rule-inner) solid var(--carbon-ink);
     font-family: var(--font-sans);
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink-secondary);
-    display: inline-flex;
+    color: var(--carbon-soft);
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-block-size: 48px;
-    padding: 0 16px;
+    gap: 1px;
+    min-inline-size: 74px;
+    min-block-size: 56px;
+    padding: 8px 16px;
     cursor: pointer;
     white-space: nowrap;
     flex: none;
-    transition: color 0.18s ease, background-color 0.18s ease;
+    transition: background-color 0.14s ease, color 0.14s ease;
 }
 
-.nav-item i {
-    font-size: 14px;
-    opacity: 0.8;
+.nav-item:last-child {
+    border-inline-end: var(--rule-inner) solid var(--carbon-ink);
+}
+
+.nav-folio {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: var(--halftone-slate);
+}
+
+.nav-label {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--carbon-ink);
 }
 
 .nav-item:hover {
-    color: var(--ink-primary);
-    background-color: var(--surface-subtle);
+    background: var(--paper-muted);
 }
 
 .nav-item:focus-visible {
-    outline: 2px solid var(--accent-cobalt);
+    outline: 2.5px solid var(--tsukuba-red);
     outline-offset: -3px;
-    border-radius: 6px;
 }
 
-.nav-item.active,
-.nav-item[aria-current="page"] {
-    color: var(--accent-cobalt);
+.nav-item.active .nav-folio,
+.nav-item[aria-current="page"] .nav-folio {
+    color: var(--tsukuba-red);
 }
 
-.nav-item.active i,
-.nav-item[aria-current="page"] i {
-    opacity: 1;
-}
-
-/* 以邊框繪製選中指示線，支援 Forced Colors Mode 且不改變按鈕尺寸 */
+/* 非純色彩的實線指示器，支援 Forced Colors Mode 且不改變按鈕尺寸 */
 .nav-item.active::after,
 .nav-item[aria-current="page"]::after {
     content: "";
     position: absolute;
-    inset-inline: 8px;
+    inset-inline: 0;
     inset-block-end: 0;
-    border-block-end: 3px solid var(--accent-cobalt);
+    border-block-end: 4px solid var(--tsukuba-red);
 }
 
 /* ================================
-   主工作區容器（桌機雙欄 / 行動單欄）
+   主版面外框容器
    ================================ */
 .app-container {
-    max-inline-size: 1160px;
+    max-inline-size: 1220px;
     margin-inline: auto;
-    padding: clamp(20px, 3vw, 32px) clamp(16px, 3vw, 32px) 0;
-}
-
-.workspace-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    align-items: start;
-}
-
-.cluster-rail {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    min-inline-size: 0;
-}
-
-#main-content {
-    min-inline-size: 0;
-}
-
-@media (min-width: 960px) {
-    .workspace-grid {
-        grid-template-columns: minmax(300px, 344px) minmax(0, 1fr);
-        gap: 32px;
-    }
-
-    .cluster-rail {
-        position: sticky;
-        inset-block-start: 88px;
-    }
+    padding: clamp(16px, 2.5vw, 24px) clamp(14px, 3vw, 28px) 36px;
 }
 
 /* ================================
-   核心焦點：深鍛造石墨儀表總成 (Hero)
+   封面跨頁 HERO SPREAD (64% / 36%)
    ================================ */
-.hero-section {
-    background: var(--cluster-bg);
-    color: var(--cluster-ink);
-    border-radius: var(--radius-cluster);
-    border: 1px solid var(--cluster-border);
-    box-shadow: var(--shadow-cluster);
-    padding: 22px 24px 20px;
+.zine-hero-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-block-end: 24px;
+    align-items: stretch;
 }
 
-.cluster-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-block-end: 14px;
-    margin-block-end: 16px;
-    border-block-end: 1px solid var(--cluster-border);
-    font-size: 12px;
-    color: var(--cluster-muted);
+@media (min-width: 920px) {
+    .zine-hero-spread {
+        grid-template-columns: minmax(0, 1.72fr) minmax(310px, 1fr);
+        gap: 20px;
+    }
 }
 
-.cluster-model {
-    font-weight: 600;
-    color: #CBD5E1;
-}
-
-.cluster-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 500;
-}
-
-.status-dot {
-    inline-size: 7px;
-    block-size: 7px;
-    border-radius: 50%;
-    background: #34D399;
-}
-
-.hero-title {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--cluster-muted);
-    margin-block-end: 4px;
-}
-
-.hero-amount {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    line-height: 1.05;
-    margin-block-end: 18px;
-}
-
-.hero-amount .num-display {
-    font-size: clamp(46px, 6vw, 58px);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: var(--cluster-ink);
-}
-
-.hero-amount .unit {
-    font-family: var(--font-sans);
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--cluster-accent);
-}
-
-.hero-amount .num-display.is-warning {
-    color: #FBBF24;
-}
-
-/* 1 萬公里保養週期刻度條 */
-.odo-gauge {
-    margin-block-end: 18px;
-    padding: 12px 14px;
-    background: var(--cluster-surface);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 10px;
-}
-
-.odo-gauge-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-    font-size: 12px;
-    color: var(--cluster-muted);
-    margin-block-end: 8px;
-}
-
-.odo-gauge-head strong {
-    color: var(--cluster-ink);
-    font-weight: 600;
-}
-
-.odo-track {
+/* 左側：實車單色網點封面框架 + 黃色貼紙 + 紅章 + 直排側欄 */
+.hero-visual-frame {
     position: relative;
-    block-size: 8px;
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.1);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    border: var(--rule-frame) solid var(--carbon-ink);
+    background: var(--paper-stock);
     overflow: hidden;
 }
 
-.odo-fill {
+.hero-art-stage {
+    position: relative;
+    min-block-size: 230px;
+    background: var(--paper-stock);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-car-art {
+    inline-size: 100%;
     block-size: 100%;
-    inline-size: 0%;
-    background: var(--cluster-accent);
-    border-radius: 4px;
-    transition: inline-size 0.35s ease;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
 }
 
-.odo-ticks {
-    display: flex;
-    justify-content: space-between;
-    margin-block-start: 6px;
+/* 維修區警戒黃斜貼紙 (155,000 km) */
+.hero-tape-badge {
+    position: absolute;
+    inset-block-start: 16px;
+    inset-inline-start: -26px;
+    transform: rotate(-18deg);
+    background: var(--pit-yellow);
+    color: var(--carbon-ink);
+    border-block: 2px solid var(--carbon-ink);
+    padding: 5px 38px;
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.6vw, 28px);
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    z-index: 2;
+}
+
+/* 筑波紅印章「長期耐久實測」 */
+.hero-red-stamp {
+    position: absolute;
+    inset-block-start: 18px;
+    inset-inline-end: 18px;
+    transform: rotate(-4deg);
+    background: rgba(242, 243, 238, 0.94);
+    color: var(--tsukuba-red);
+    border: 2.5px solid var(--tsukuba-red);
+    padding: 3px 10px;
+    font-size: clamp(13px, 1.5vw, 17px);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1.15;
+    z-index: 2;
+}
+
+/* 封面右下角低調 KAO 簽名落款 */
+.hero-kao-seal {
+    position: absolute;
+    inset-block-end: 12px;
+    inset-inline-end: 14px;
+    background: rgba(242, 243, 238, 0.88);
+    border: 1.5px solid var(--carbon-ink);
+    padding: 4px 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 2;
+}
+
+.hero-kao-seal img {
+    block-size: 24px;
+    inline-size: auto;
+}
+
+.hero-kao-seal span {
+    font-family: var(--font-display);
     font-size: 11px;
-    color: var(--cluster-muted);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--carbon-ink);
 }
 
-/* 儀表次要指標列 */
-.hero-sub-info {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    padding-block-start: 16px;
-    border-block-start: 1px solid var(--cluster-border);
-}
-
-.hero-metric {
+/* 右側直排中文社論側欄 (writing-mode: vertical-rl) */
+.hero-vertical-rail {
+    border-inline-start: var(--rule-frame) solid var(--carbon-ink);
+    background: var(--paper-pure);
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    min-inline-size: 0;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 14px 0;
 }
 
-.hero-metric:last-child {
-    padding-inline-start: 14px;
-    border-inline-start: 1px solid var(--cluster-border);
+.vertical-caption {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.22em;
+    color: var(--carbon-ink);
+    line-height: 1;
 }
 
-.hero-metric span {
-    font-size: 12px;
-    color: var(--cluster-muted);
+.hazard-stripes {
+    inline-size: 100%;
+    block-size: 56px;
+    border-block-start: var(--rule-frame) solid var(--carbon-ink);
+    background: repeating-linear-gradient(
+        -45deg,
+        var(--carbon-ink) 0 5px,
+        var(--paper-pure) 5px 10px
+    );
 }
 
-.hero-metric strong {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--cluster-ink);
-}
-
-.hero-metric .metric-accent {
-    color: var(--cluster-accent);
-}
-
-/* 左欄車主檔案摘要卡 */
-.dossier-summary {
-    background: var(--surface-card);
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-card);
-    padding: 16px 18px;
-    box-shadow: var(--shadow-card);
-}
-
-.dossier-summary-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ink-primary);
-    margin-block-end: 12px;
-}
-
-.dossier-kv-list {
+/* 右側：Hyper REV 風格 VEHICLE SPEC // 現況 規格盒 */
+.hero-spec-box {
+    border: var(--rule-frame) solid var(--carbon-ink);
+    background: var(--paper-pure);
     display: flex;
     flex-direction: column;
+}
+
+.spec-box-head {
+    background: var(--carbon-ink);
+    color: var(--paper-pure);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     gap: 8px;
 }
 
-.dossier-kv {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
+.spec-box-head-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+}
+
+.spec-box-head-sub {
     font-size: 13px;
-    padding-block-end: 8px;
-    border-block-end: 1px solid var(--border-soft);
+    font-weight: 700;
+    color: var(--pit-yellow);
 }
 
-.dossier-kv:last-child {
-    padding-block-end: 0;
-    border-block-end: 0;
+.spec-rows {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
 }
 
-.dossier-kv dt {
-    color: var(--ink-muted);
+.spec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 16px;
+    border-block-end: var(--rule-inner) solid var(--carbon-ink);
+    flex: 1 1 auto;
 }
 
-.dossier-kv dd {
-    font-weight: 600;
-    color: var(--ink-primary);
+.spec-row--primary {
+    padding-block: 14px;
+    background: var(--paper-stock);
+}
+
+.spec-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--carbon-soft);
+    white-space: nowrap;
+}
+
+.spec-val-hero {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    font-size: clamp(34px, 3.8vw, 44px);
+    font-weight: 800;
+    line-height: 0.95;
+    color: var(--carbon-ink);
+}
+
+.spec-val-hero .unit {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--carbon-soft);
+}
+
+.spec-val-hero .is-warning {
+    color: var(--tsukuba-red);
+}
+
+.spec-val {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--carbon-ink);
     text-align: end;
 }
 
-/* ================================
-   主視區標頭與工具列
-   ================================ */
-.section-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px 16px;
-    margin-block-end: 18px;
+.spec-val--red {
+    color: var(--tsukuba-red);
 }
 
-.section-heading {
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.25;
-    color: var(--ink-primary);
+.spec-val--sm {
+    font-size: 19px;
 }
 
-.section-desc {
-    font-size: 13px;
-    color: var(--ink-muted);
-    margin-block-start: 2px;
-}
-
-/* 按鈕系統 */
-.btn-manual,
-.btn-history {
-    appearance: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-block-size: 40px;
-    padding: 8px 16px;
-    border-radius: var(--radius-control);
-    border: 1px solid var(--border-hairline);
-    background: var(--surface-card);
-    color: var(--ink-primary);
-    font-family: var(--font-sans);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: var(--shadow-card);
-    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
-}
-
-.btn-manual:hover,
-.btn-history:hover {
-    border-color: var(--accent-cobalt);
-    color: var(--accent-cobalt);
-    background: var(--accent-cobalt-tint);
-}
-
-.btn-history {
-    inline-size: 100%;
-    margin-block: 4px 16px;
-}
-
-.btn-back {
-    inline-size: auto;
-    margin-block: 0 20px;
-}
-
-.btn-primary {
-    appearance: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-block-size: 44px;
-    padding: 0 22px;
-    border: 0;
-    border-radius: var(--radius-control);
-    background: var(--accent-cobalt);
-    color: #FFFFFF;
-    font-family: var(--font-sans);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background-color 0.16s ease;
-}
-
-.btn-primary:hover {
-    background: var(--accent-cobalt-hover);
-}
-
-/* ================================
-   工單式保養履歷清單 (Overview)
-   ================================ */
-.record-list {
+.hero-sub-rows {
     display: flex;
     flex-direction: column;
-    gap: 12px;
 }
 
-.record-ticket {
-    background: var(--surface-card);
-    border: 1px solid var(--border-hairline);
-    border-inline-start-width: 4px;
-    border-radius: var(--radius-card);
-    padding: 16px 20px;
-    box-shadow: var(--shadow-card);
+/* 原廠保養表滿版筑波紅拉頁按鈕 */
+.btn-manual {
+    appearance: none;
+    inline-size: 100%;
+    min-block-size: 48px;
+    border: 0;
+    background: var(--tsukuba-red);
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background-color 0.14s ease;
 }
 
-.record-ticket--maintain {
-    border-inline-start-color: var(--spec-green);
+.btn-manual:hover {
+    background: var(--tsukuba-red-dark);
 }
 
-.record-ticket--repair {
-    border-inline-start-color: var(--signal-red);
+.btn-manual:focus-visible {
+    outline: 3px solid var(--pit-yellow);
+    outline-offset: -3px;
 }
 
-.record-ticket--upgrade {
-    border-inline-start-color: var(--accent-indigo);
-}
-
-.record-meta-bar {
+/* ================================
+   主內容區通用頁眉與按鈕
+   ================================ */
+.zine-section-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 12px;
+    gap: 8px 16px;
+    padding: 8px 14px;
+    background: var(--carbon-ink);
+    color: var(--paper-pure);
+    margin-block-end: 16px;
+}
+
+.zine-section-title {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.zine-section-code {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 800;
+    background: var(--pit-yellow);
+    color: var(--carbon-ink);
+    padding: 1px 7px;
+    letter-spacing: 0.05em;
+}
+
+.zine-section-meta {
+    font-size: 13px;
+    color: #D4D7DE;
+    font-weight: 500;
+}
+
+/* 日系雙框印刷印章 (維修 / 定保 / 升級) */
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    padding: 2px 8px;
+    border: 1.5px solid currentColor;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.tag-maintain {
+    background: var(--spec-blue);
+    color: #FFFFFF;
+    border-color: var(--spec-blue);
+    box-shadow: inset 0 0 0 1.5px var(--paper-pure);
+}
+
+.tag-repair {
+    background: var(--tsukuba-red);
+    color: #FFFFFF;
+    border-color: var(--tsukuba-red);
+    box-shadow: inset 0 0 0 1.5px var(--paper-pure);
+}
+
+.tag-upgrade {
+    background: var(--carbon-ink);
+    color: var(--pit-yellow);
+    border-color: var(--carbon-ink);
+    box-shadow: inset 0 0 0 1.5px var(--pit-yellow);
+}
+
+/* ================================
+   P.01 履歷：大整備專題 + 雙欄印刷工單目錄
+   ================================ */
+.editorial-feature-wrap {
+    margin-block-end: 26px;
+}
+
+.feature-kicker {
+    display: inline-block;
+    background: var(--pit-yellow);
+    color: var(--carbon-ink);
+    border: var(--rule-frame) solid var(--carbon-ink);
+    border-block-end: 0;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+}
+
+.editorial-feature-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-block: var(--rule-heavy) solid var(--carbon-ink);
+    border-inline: var(--rule-frame) solid var(--carbon-ink);
+    background: var(--paper-pure);
+}
+
+@media (min-width: 920px) {
+    .editorial-feature-grid {
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    }
+}
+
+.feature-spotlight {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    min-inline-size: 0;
+}
+
+@media (min-width: 920px) {
+    .feature-spotlight {
+        border-inline-end: var(--rule-frame) solid var(--carbon-ink);
+    }
+}
+
+.feature-spotlight-main {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px 18px;
+    align-items: start;
+}
+
+.feature-big-km {
+    font-family: var(--font-display);
+    font-size: clamp(46px, 5.2vw, 64px);
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    color: var(--carbon-ink);
+}
+
+.feature-body {
+    min-inline-size: 0;
+}
+
+.feature-title {
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 900;
+    line-height: 1.28;
+    color: var(--carbon-ink);
     margin-block-end: 8px;
 }
 
-.record-meta-group {
+.feature-meta-line {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 8px 12px;
     font-size: 13px;
+    color: var(--halftone-slate);
+    margin-block-end: 8px;
 }
 
-.record-date {
-    font-weight: 600;
-    color: var(--ink-secondary);
+.feature-items-text {
+    font-size: 13.5px;
+    color: var(--carbon-soft);
+    line-height: 1.5;
+    max-inline-size: 62ch;
 }
 
-.record-odo {
-    font-weight: 600;
-    color: var(--ink-primary);
-    background: var(--surface-subtle);
-    border: 1px solid var(--border-soft);
-    padding: 2px 8px;
-    border-radius: var(--radius-stamp);
-    font-size: 12px;
-}
-
-.record-headline {
+.feature-footer {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
     gap: 8px 16px;
-    padding-block-end: 12px;
-    margin-block-end: 12px;
-    border-block-end: 1px solid var(--border-soft);
+    padding-block-start: 10px;
+    border-block-start: 1px dashed var(--carbon-ink);
 }
 
-.record-title {
+.feature-remark {
+    font-size: 12.5px;
+    color: var(--halftone-slate);
+    flex: 1 1 200px;
+    min-inline-size: 0;
+}
+
+.feature-cost {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--carbon-ink);
+    white-space: nowrap;
+}
+
+/* 右側緊湊精選兩筆 */
+.feature-side-stack {
+    display: flex;
+    flex-direction: column;
+    border-block-start: var(--rule-frame) solid var(--carbon-ink);
+}
+
+@media (min-width: 920px) {
+    .feature-side-stack {
+        border-block-start: 0;
+    }
+}
+
+.side-entry {
+    padding: 15px 18px;
+    border-block-end: var(--rule-inner) solid var(--carbon-ink);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 auto;
+    justify-content: center;
+}
+
+.side-entry:last-child {
+    border-block-end: 0;
+}
+
+.side-entry-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+}
+
+.side-entry-date {
+    font-family: var(--font-display);
     font-size: 16px;
     font-weight: 700;
-    line-height: 1.35;
-    color: var(--ink-primary);
-    min-inline-size: 0;
-    flex: 1 1 220px;
+    color: var(--carbon-ink);
+    letter-spacing: 0.02em;
 }
 
-.record-cost {
+.side-entry-km {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--halftone-slate);
+}
+
+.side-entry-headline {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.side-entry-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--carbon-ink);
+    min-inline-size: 0;
+}
+
+.side-entry-cost {
     font-family: var(--font-display);
     font-size: 22px;
-    font-weight: 700;
-    color: var(--ink-primary);
+    font-weight: 800;
+    color: var(--carbon-ink);
     white-space: nowrap;
 }
 
-.record-cost-currency {
-    font-family: var(--font-sans);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--ink-muted);
-    margin-inline-end: 3px;
+.side-entry-desc {
+    font-size: 13px;
+    color: var(--carbon-soft);
+    line-height: 1.45;
 }
 
-/* 狀態印章（非純色彩，搭配清晰邊框與文字） */
-.tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 2px 9px;
-    border-radius: var(--radius-stamp);
-    border: 1px solid transparent;
-    white-space: nowrap;
+/* 歷次整備完全紀錄 — 雙欄印刷目錄網格 */
+.archive-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-block-start: var(--rule-frame) solid var(--carbon-ink);
+    border-inline-start: var(--rule-frame) solid var(--carbon-ink);
+    background: var(--paper-pure);
 }
 
-.tag i {
-    font-size: 11px;
+@media (min-width: 820px) {
+    .archive-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-.tag-maintain {
-    background: var(--spec-green-tint);
-    color: var(--spec-green);
-    border-color: var(--spec-green-border);
-}
-
-.tag-repair {
-    background: var(--signal-red-tint);
-    color: var(--signal-red);
-    border-color: var(--signal-red-border);
-}
-
-.tag-upgrade {
-    background: var(--accent-indigo-tint);
-    color: var(--accent-indigo);
-    border-color: var(--accent-indigo-border);
-}
-
-/* 履歷施作項目列表 */
-.record-items {
+.archive-entry {
+    border-block-end: var(--rule-frame) solid var(--carbon-ink);
+    border-inline-end: var(--rule-frame) solid var(--carbon-ink);
+    padding: 15px 18px;
     display: flex;
     flex-direction: column;
     gap: 8px;
+    min-inline-size: 0;
 }
 
-.record-item-row {
-    display: grid;
-    grid-template-columns: minmax(76px, auto) minmax(0, 1fr);
-    gap: 4px 14px;
+.archive-entry-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px;
+}
+
+.archive-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.archive-km-badge {
+    background: var(--carbon-ink);
+    color: var(--paper-pure);
+    font-family: var(--font-display);
     font-size: 14px;
+    font-weight: 800;
+    padding: 1px 7px;
+    letter-spacing: 0.03em;
+}
+
+.archive-date {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--halftone-slate);
+}
+
+.archive-headline {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block-end: 8px;
+    border-block-end: 1px solid #CFD3CB;
+}
+
+.archive-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--carbon-ink);
+    line-height: 1.3;
+    min-inline-size: 0;
+}
+
+.archive-cost {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--carbon-ink);
+    white-space: nowrap;
+}
+
+.archive-items {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.archive-item-row {
+    display: grid;
+    grid-template-columns: minmax(68px, auto) minmax(0, 1fr);
+    gap: 4px 10px;
+    font-size: 13.5px;
     align-items: baseline;
 }
 
 .item-main {
-    font-weight: 600;
-    color: var(--ink-primary);
+    font-weight: 700;
+    color: var(--carbon-ink);
 }
 
 .item-sub {
-    font-size: 14px;
-    color: var(--ink-secondary);
-    line-height: 1.5;
-    max-inline-size: 68ch;
+    color: var(--carbon-soft);
+    line-height: 1.45;
 }
 
-/* 備註區 */
-.record-remark {
-    margin-block-start: 12px;
-    padding: 9px 12px;
-    background: var(--surface-subtle);
-    border-inline-start: 3px solid #B8C4D4;
-    border-radius: 0 6px 6px 0;
-    font-size: 12.5px;
-    color: var(--ink-secondary);
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    line-height: 1.5;
-}
-
-.record-remark i {
-    color: var(--ink-muted);
-    margin-block-start: 3px;
-    flex: none;
+.archive-remark {
+    margin-block-start: 2px;
+    padding: 6px 10px;
+    background: var(--paper-stock);
+    border-inline-start: 3px solid var(--carbon-ink);
+    font-size: 12px;
+    color: var(--halftone-slate);
+    line-height: 1.45;
 }
 
 /* ================================
-   通用內容面板（花費 / 查詢 / 保險 / 手冊）
+   P.02 花費 / P.03 顧問 / P.04 保單 通用印刷框
    ================================ */
-.card {
-    background: var(--surface-card);
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-card);
-    padding: 20px 22px;
-    margin-block-end: 16px;
-    box-shadow: var(--shadow-card);
+.expenses-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
 }
 
-.card-title {
+@media (min-width: 860px) {
+    .expenses-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    }
+}
+
+.zine-panel {
+    border: var(--rule-frame) solid var(--carbon-ink);
+    background: var(--paper-pure);
+    padding: 18px 20px;
+    margin-block-end: 18px;
+}
+
+.expenses-grid .zine-panel {
+    margin-block-end: 0;
+}
+
+.panel-title {
     font-size: 17px;
-    font-weight: 700;
-    color: var(--ink-primary);
+    font-weight: 900;
+    color: var(--carbon-ink);
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-.card-subtitle {
+.panel-subtitle {
     font-size: 13px;
-    color: var(--ink-muted);
-    margin-block-start: 4px;
+    color: var(--halftone-slate);
+    margin-block-start: 2px;
 }
 
-/* 圖表容器 */
 .chart-container {
     position: relative;
-    block-size: 240px;
+    block-size: 250px;
     inline-size: 100%;
     margin-block-start: 16px;
 }
@@ -816,22 +994,18 @@ body {
     block-size: 270px;
 }
 
-.chart-container canvas {
-    display: block;
-}
-
 /* ================================
-   智慧保養顧問 (Query)
+   P.03 智慧保養顧問 (Query)
    ================================ */
 .query-form-group {
-    margin-block: 16px 20px;
+    margin-block: 16px 18px;
 }
 
 .query-label {
     display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink-secondary);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--carbon-ink);
     margin-block-end: 8px;
 }
 
@@ -848,21 +1022,18 @@ body {
 
 .query-input {
     inline-size: 100%;
-    min-block-size: 44px;
-    padding: 10px 44px 10px 14px;
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-control);
-    background: var(--surface-subtle);
-    color: var(--ink-primary);
-    font-family: var(--font-sans);
-    font-size: 16px;
-    font-weight: 600;
-    transition: border-color 0.16s ease, background-color 0.16s ease;
+    min-block-size: 46px;
+    padding: 10px 46px 10px 14px;
+    border: var(--rule-frame) solid var(--carbon-ink);
+    background: var(--paper-stock);
+    color: var(--carbon-ink);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
 }
 
 .query-input:focus {
-    background: var(--surface-card);
-    border-color: var(--accent-cobalt);
+    background: #FFFFFF;
 }
 
 .query-input-unit {
@@ -870,30 +1041,82 @@ body {
     inset-inline-end: 14px;
     inset-block-start: 50%;
     transform: translateY(-50%);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink-muted);
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--halftone-slate);
     pointer-events: none;
 }
 
-.query-result {
-    background: var(--surface-subtle);
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-card);
-    padding: 18px 20px;
+.btn-primary {
+    appearance: none;
+    min-block-size: 46px;
+    padding: 0 24px;
+    border: var(--rule-frame) solid var(--carbon-ink);
+    background: var(--pit-yellow);
+    color: var(--carbon-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.btn-primary:hover {
+    background: var(--carbon-ink);
+    color: var(--pit-yellow);
+}
+
+.btn-history {
+    appearance: none;
+    inline-size: 100%;
+    min-block-size: 44px;
+    padding: 10px 16px;
+    border: var(--rule-frame) solid var(--carbon-ink);
+    background: var(--paper-pure);
+    color: var(--carbon-ink);
+    font-family: var(--font-sans);
     font-size: 14px;
-    line-height: 1.6;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    margin-block: 4px 16px;
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.btn-history:hover {
+    background: var(--carbon-ink);
+    color: var(--paper-pure);
+}
+
+.btn-back {
+    inline-size: auto;
+    margin-block: 0 18px;
+}
+
+.query-result {
+    border: var(--rule-frame) solid var(--carbon-ink);
+    background: var(--paper-stock);
+    padding: 18px;
+    font-size: 14px;
 }
 
 .query-result-lead {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--ink-primary);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--carbon-ink);
     margin-block-end: 12px;
 }
 
 .query-milestone {
-    color: var(--accent-cobalt);
+    background: var(--tsukuba-red);
+    color: #FFFFFF;
+    padding: 1px 7px;
 }
 
 .query-item-list {
@@ -908,31 +1131,30 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 12px;
-    background: var(--surface-card);
-    border: 1px solid var(--border-soft);
-    border-radius: 6px;
-    font-weight: 600;
-    color: var(--ink-primary);
+    padding: 9px 12px;
+    background: var(--paper-pure);
+    border: var(--rule-inner) solid var(--carbon-ink);
+    font-weight: 700;
 }
 
 .query-item-list li i {
+    color: var(--tsukuba-red);
     font-size: 12px;
-    color: var(--accent-cobalt);
 }
 
 .query-warning-heading {
     font-size: 14px;
-    font-weight: 700;
-    color: var(--warn-amber);
+    font-weight: 900;
+    color: var(--tsukuba-red);
     margin-block-end: 8px;
 }
 
 .query-alert {
     padding: 12px 14px;
-    border-radius: 8px;
+    border: var(--rule-inner) solid var(--carbon-ink);
+    border-inline-start-width: 5px;
     font-size: 13.5px;
-    line-height: 1.6;
+    line-height: 1.55;
     display: flex;
     align-items: flex-start;
     gap: 10px;
@@ -945,54 +1167,44 @@ body {
 }
 
 .query-alert--warn {
-    background: var(--warn-amber-tint);
-    border: 1px solid var(--warn-amber-border);
-    border-inline-start: 4px solid #D97706;
-    color: #78350F;
+    background: var(--pit-yellow-soft);
+    border-inline-start-color: var(--tsukuba-red);
+    color: var(--carbon-ink);
 }
 
 .query-alert--ok {
-    background: var(--spec-green-tint);
-    border: 1px solid var(--spec-green-border);
-    border-inline-start: 4px solid var(--spec-green);
-    color: #145338;
+    background: var(--spec-green-soft);
+    border-inline-start-color: var(--spec-green);
+    color: #0A462B;
 }
 
 .query-alert--error {
-    background: var(--signal-red-tint);
-    border: 1px solid var(--signal-red-border);
-    border-inline-start: 4px solid var(--signal-red);
-    color: #7F1D1D;
+    background: #FDE8EA;
+    border-inline-start-color: var(--tsukuba-red);
+    color: #82000A;
 }
 
 /* ================================
-   車險保單 (Insurance)
+   P.04 車險保單 (Insurance)
    ================================ */
 .ins-status-bar {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     margin-block-end: 14px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink-secondary);
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--carbon-ink);
 }
 
 .policy-card {
-    background: var(--surface-card);
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-card);
-    padding: 20px 22px;
-    margin-block-end: 14px;
-    box-shadow: var(--shadow-card);
+    border: var(--rule-frame) solid var(--carbon-ink);
+    background: var(--paper-pure);
+    margin-block-end: 16px;
 }
 
 .policy-card--current {
-    border-block-start: 3px solid var(--accent-cobalt);
-}
-
-.policy-card--history {
-    background: #FAFBFC;
+    border-block-start: 5px solid var(--tsukuba-red);
 }
 
 .policy-head {
@@ -1001,31 +1213,31 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 8px 12px;
-    padding-block-end: 14px;
-    border-block-end: 1px solid var(--border-soft);
+    padding: 14px 18px;
+    border-block-end: var(--rule-inner) solid var(--carbon-ink);
+    background: var(--paper-stock);
 }
 
 .policy-name {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--ink-primary);
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--carbon-ink);
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
 .policy-name i {
-    color: var(--accent-cobalt);
+    color: var(--tsukuba-red);
 }
 
 .policy-year-badge {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 3px 9px;
-    border-radius: var(--radius-stamp);
-    background: var(--surface-subtle);
-    border: 1px solid var(--border-hairline);
-    color: var(--ink-secondary);
+    background: var(--carbon-ink);
+    color: var(--pit-yellow);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 800;
+    padding: 2px 9px;
 }
 
 .policy-meta-grid {
@@ -1034,7 +1246,8 @@ body {
     justify-content: space-between;
     align-items: baseline;
     gap: 12px 24px;
-    padding-block: 14px;
+    padding: 14px 18px;
+    border-block-end: var(--rule-inner) solid var(--carbon-ink);
 }
 
 .policy-meta-block {
@@ -1049,27 +1262,25 @@ body {
 
 .policy-meta-label {
     font-size: 12px;
-    color: var(--ink-muted);
+    font-weight: 700;
+    color: var(--halftone-slate);
 }
 
 .policy-period {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink-primary);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--carbon-ink);
 }
 
 .policy-total {
     font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 700;
-    color: var(--ink-primary);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--carbon-ink);
 }
 
 .policy-items {
-    background: var(--surface-subtle);
-    border: 1px solid var(--border-soft);
-    border-radius: 8px;
-    padding: 4px 16px;
+    padding: 4px 18px;
 }
 
 .policy-item-row {
@@ -1078,7 +1289,7 @@ body {
     align-items: baseline;
     gap: 12px;
     padding-block: 10px;
-    border-block-end: 1px solid var(--border-soft);
+    border-block-end: 1px solid #D3D6CE;
 }
 
 .policy-item-row:last-child {
@@ -1093,67 +1304,79 @@ body {
 }
 
 .policy-item-name {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--ink-primary);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--carbon-ink);
 }
 
 .policy-item-amount {
-    font-size: 12px;
-    color: var(--ink-muted);
+    font-size: 12.5px;
+    color: var(--halftone-slate);
 }
 
 .policy-item-premium {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--accent-cobalt);
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--spec-blue);
     white-space: nowrap;
 }
 
 /* ================================
-   原廠保養里程表 (Manual — 獨立寬版視圖)
+   原廠保養表 (JDM 印刷拉頁矩陣)
    ================================ */
-.manual-view {
-    max-inline-size: 1160px;
-    margin-inline: auto;
-}
-
 .manual-legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 18px;
-    margin-block: 12px 20px;
+    gap: 12px 20px;
+    margin-block: 12px 18px;
     padding-block-end: 14px;
-    border-block-end: 1px solid var(--border-soft);
-    font-size: 13px;
-    color: var(--ink-secondary);
+    border-block-end: var(--rule-inner) solid var(--carbon-ink);
+    font-size: 13.5px;
+    font-weight: 700;
 }
 
 .legend-item {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
+}
+
+.legend-square {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 22px;
+    block-size: 22px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.legend-square--r {
+    background: var(--tsukuba-red);
+    color: #FFFFFF;
+}
+
+.legend-square--i {
+    background: var(--paper-pure);
+    color: var(--carbon-ink);
+    border: 1.5px solid var(--carbon-ink);
 }
 
 .manual-table-section {
-    margin-block-end: 24px;
-}
-
-.manual-table-section:last-of-type {
-    margin-block-end: 12px;
+    margin-block-end: 22px;
 }
 
 .table-wrapper {
     overflow: auto;
     max-inline-size: 100%;
-    border: 1px solid var(--border-hairline);
-    border-radius: 8px;
-    background: var(--surface-card);
+    border: var(--rule-frame) solid var(--carbon-ink);
+    background: var(--paper-pure);
 }
 
 .manual-table {
     inline-size: 100%;
-    min-inline-size: 640px;
+    min-inline-size: 680px;
     border-collapse: separate;
     border-spacing: 0;
     font-size: 13px;
@@ -1162,20 +1385,20 @@ body {
 .manual-table caption {
     caption-side: top;
     text-align: start;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--ink-primary);
-    padding: 12px 14px;
-    background: var(--surface-subtle);
-    border-block-end: 1px solid var(--border-hairline);
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--carbon-ink);
+    background: var(--pit-yellow);
+    padding: 9px 14px;
+    border-block-end: var(--rule-frame) solid var(--carbon-ink);
 }
 
 .manual-table th,
 .manual-table td {
-    padding: 10px 8px;
+    padding: 10px 6px;
     text-align: center;
-    border-block-end: 1px solid var(--border-soft);
-    border-inline-end: 1px solid var(--border-soft);
+    border-block-end: 1px solid #C6C9C1;
+    border-inline-end: 1px solid #C6C9C1;
 }
 
 .manual-table tr:last-child th,
@@ -1192,10 +1415,12 @@ body {
     position: sticky;
     inset-block-start: 0;
     z-index: 2;
-    background: #F1F5F9;
-    color: var(--ink-secondary);
+    background: var(--carbon-ink);
+    color: var(--paper-pure);
+    font-family: var(--font-display);
+    font-size: 14px;
     font-weight: 700;
-    border-block-end: 1px solid var(--border-hairline);
+    border-block-end: var(--rule-frame) solid var(--carbon-ink);
 }
 
 .manual-table thead th:first-child {
@@ -1211,132 +1436,175 @@ body {
     z-index: 1;
     text-align: start;
     padding-inline: 14px;
-    font-weight: 600;
-    color: var(--ink-primary);
-    background: #F8FAFC;
-    min-inline-size: 136px;
+    font-weight: 800;
+    color: var(--carbon-ink);
+    background: var(--paper-stock);
+    min-inline-size: 142px;
     white-space: nowrap;
-    border-inline-end: 1px solid var(--border-hairline);
+    border-inline-end: var(--rule-frame) solid var(--carbon-ink);
 }
 
 .manual-table tbody td {
-    color: var(--ink-muted);
-    font-weight: 500;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--halftone-slate);
 }
 
 .mark-r {
-    color: var(--signal-red) !important;
-    background: var(--signal-red-tint);
-    font-weight: 700 !important;
-}
-
-.mark-i {
-    color: var(--accent-cobalt);
-    font-weight: 700;
-}
-
-.legend-pill {
-    display: inline-grid;
-    place-items: center;
-    inline-size: 22px;
-    block-size: 22px;
-    border-radius: var(--radius-stamp);
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.legend-pill--i {
-    background: var(--accent-cobalt-tint);
-    color: var(--accent-cobalt);
-}
-
-.legend-pill--r {
-    background: var(--signal-red-tint);
-    color: var(--signal-red);
+    background: var(--tsukuba-red);
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
 }
 
 .manual-footnotes {
-    font-size: 12px;
-    color: var(--ink-muted);
+    font-size: 12.5px;
+    color: var(--halftone-slate);
     line-height: 1.65;
     padding-block-start: 10px;
-    border-block-start: 1px solid var(--border-soft);
+    border-block-start: var(--rule-inner) solid var(--carbon-ink);
 }
 
 /* ================================
-   行動端與觸控裝置最佳化
+   雜誌版權頁尾 (Colophon + KAO LOGO)
    ================================ */
-@media (max-width: 959px) {
-    .dossier-summary {
-        padding: 12px 14px;
+.zine-footer {
+    max-inline-size: 1220px;
+    margin-inline: auto;
+    padding: 0 clamp(14px, 3vw, 28px) 32px;
+}
+
+.zine-footer-inner {
+    border-block-start: var(--rule-heavy) solid var(--carbon-ink);
+    padding-block-start: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-kao-logo {
+    block-size: 32px;
+    inline-size: auto;
+}
+
+.footer-colophon {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--carbon-soft);
+}
+
+.footer-crop {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--halftone-slate);
+}
+
+/* ================================
+   行動端響應式微調
+   ================================ */
+@media (max-width: 720px) {
+    .zine-header-inner {
+        padding-inline: 14px;
     }
 
-    .dossier-summary-title {
-        display: none;
-    }
-
-    .dossier-kv-list {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    .masthead-lockup {
+        inline-size: 100%;
+        justify-content: flex-start;
+        padding-block: 8px;
         gap: 10px;
     }
 
-    .dossier-kv {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 2px;
-        padding-block-end: 0;
-        border-block-end: 0;
-        padding-inline-start: 10px;
-        border-inline-start: 1px solid var(--border-soft);
+    .kao-brand-mark {
+        padding-inline-end: 10px;
     }
 
-    .dossier-kv:first-child {
-        padding-inline-start: 0;
-        border-inline-start: 0;
+    .kao-logo-img {
+        block-size: 34px;
     }
 
-    .dossier-kv dt {
-        font-size: 11px;
-    }
-
-    .dossier-kv dd {
-        font-size: 13px;
-        text-align: start;
-    }
-}
-
-@media (max-width: 640px) {
-    .header-inner {
-        padding-block-start: 6px;
-        gap: 0;
-    }
-
-    .brand-lockup {
-        inline-size: 100%;
-        padding-block: 8px 6px;
+    .masthead-wordmark {
+        font-size: 26px;
     }
 
     .top-nav {
-        justify-content: space-between;
-        border-block-start: 1px solid var(--border-soft);
-        margin-inline: -16px;
-        padding-inline: 8px;
-        inline-size: calc(100% + 32px);
+        margin-inline: -14px;
+        inline-size: calc(100% + 28px);
+        border-block-start: var(--rule-frame) solid var(--carbon-ink);
     }
 
     .nav-item {
         flex: 1 1 0;
-        padding: 0 8px;
-        gap: 6px;
+        min-inline-size: 0;
+        min-block-size: 48px;
+        padding: 6px 4px;
+        border-inline-start: var(--rule-inner) solid var(--carbon-ink);
+    }
+
+    .nav-item:first-child {
+        border-inline-start: 0;
+    }
+
+    .nav-item:last-child {
+        border-inline-end: 0;
+    }
+
+    .nav-label {
+        font-size: 14px;
+    }
+
+    .hero-visual-frame {
+        grid-template-columns: minmax(0, 1fr) 34px;
+    }
+
+    .vertical-caption {
         font-size: 13px;
+        letter-spacing: 0.14em;
     }
 
-    .record-ticket {
-        padding: 14px 16px;
+    .hero-tape-badge {
+        inset-block-start: 10px;
+        inset-inline-start: -30px;
+        font-size: 18px;
+        padding: 4px 34px;
     }
 
-    .record-item-row {
+    .hero-red-stamp {
+        inset-block-start: 12px;
+        inset-inline-start: auto;
+        inset-inline-end: 10px;
+        font-size: 12px;
+        padding: 2px 7px;
+    }
+
+    .hero-kao-seal {
+        inset-block-end: 8px;
+        inset-inline-end: 8px;
+        padding: 3px 6px;
+    }
+
+    .hero-kao-seal img {
+        block-size: 18px;
+    }
+
+    .feature-spotlight-main {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .archive-item-row {
         grid-template-columns: 1fr;
         gap: 2px;
     }
